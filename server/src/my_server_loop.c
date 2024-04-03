@@ -5,14 +5,14 @@
 ** my_server_loop
 */
 
-#include "../server_config.h"
+#include "../include/server_config.h"
 
 void check_adding_client(server_t *server, int i)
 {
-    if (server->client_sockets[i] > 0) {
-        FD_SET(server->client_sockets[i], &server->readfds);
-        if (server->client_sockets[i] > server->max_fd)
-            server->max_fd = server->client_sockets[i];
+    if (SU_SOCKET(i) > 0) {
+        FD_SET(SU_SOCKET(i), &server->readfds);
+        if (SU_SOCKET(i) > server->max_fd)
+            server->max_fd = SU_SOCKET(i);
     }
 }
 
@@ -36,8 +36,12 @@ int my_server_loop(server_t *server)
         accept_new_client(server);
     }
     for (int i = 0; i < MAX_CLIENTS; i++) {
-        if (server->client_sockets[i] > 0
-            && FD_ISSET(server->client_sockets[i], &server->readfds)) {
+        if (SU_SOCKET(i) > 0
+            && FD_ISSET(SU_SOCKET(i), &server->readfds)) {
+            handle_client_activity(server, i);
+        }
+        if (server->users[i].client_socket > 0
+            && FD_ISSET(server->users[i].client_socket, &server->readfds)) {
             handle_client_activity(server, i);
         }
     }

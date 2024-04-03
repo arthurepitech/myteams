@@ -5,7 +5,7 @@
 ** update_max_fd
 */
 
-#include "../server_config.h"
+#include "../include/server_config.h"
 
 void update_max_fd(server_t *server)
 {
@@ -13,7 +13,7 @@ void update_max_fd(server_t *server)
 
     server->max_fd = server->sockfd;
     for (int i = 0; i < MAX_CLIENTS; i++) {
-        sd = server->client_sockets[i];
+        sd = SU_SOCKET(i);
         if (sd > 0 && sd > server->max_fd)
             server->max_fd = sd;
     }
