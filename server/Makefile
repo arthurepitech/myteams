@@ -25,7 +25,7 @@ SRCS	=	src/main.c 								\
 
 OBJS	=	$(SRCS:.c=.o)
 
-CFLAGS	=	-I./include -W -Wall -Wextra -Werror
+CFLAGS	=	-I./include -W -Wall -Wextra -Werror -luuid
 
 all:	$(NAME)
 

@@ -18,8 +18,8 @@ void accept_new_client(server_t *server)
         exit(84);
     }
     for (int i = 0; i < MAX_CLIENTS; i++) {
-        if (server->users[i].client_socket == 0) {
-            server->users[i].client_socket = new_socket;
+        if (server->users[i].socket == 0) {
+            server->users[i].socket = new_socket;
             printf("New connection, socket fd is %d, ip is: %s, port: %d\n",
                 new_socket, inet_ntoa(server->serv_addr.sin_addr)
                 , ntohs(server->serv_addr.sin_port));

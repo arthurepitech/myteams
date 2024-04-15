@@ -9,21 +9,21 @@
 
 void handle_client_disconnection(server_t *server, int i)
 {
-    close(SU_SOCKET(i));
-    printf("Client disconnected, fd %d\n", SU_SOCKET(i));
-    SU_SOCKET(i) = 0;
+    close(server->users[i].socket);
+    printf("Client disconnected, fd %d\n", server->users[i].socket);
+    server->users[i].socket = 0;
 }
 
 void handle_client_activity(server_t *server, int i)
 {
     char buffer[BUFFER_SIZE];
-    int valread = read(SU_SOCKET(i), buffer, BUFFER_SIZE);
+    int valread = read(server->users[i].socket, buffer, BUFFER_SIZE);
 
     if (valread == 0) {
         handle_client_disconnection(server, i);
     } else {
         buffer[valread] = '\0';
         printf("Client: %d sent message: %s",
-            SU_SOCKET(i), buffer);
+            server->users[i].socket, buffer);
     }
 }
