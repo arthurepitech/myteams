@@ -12,7 +12,7 @@
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
-#include "client_config.h"
+#include "../client_config.h"
 
 #define BUFFER_SIZE 1024
 
