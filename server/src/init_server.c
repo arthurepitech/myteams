@@ -5,7 +5,7 @@
 ** init_server
 */
 
-#include "../server_config.h"
+#include "../include/server_config.h"
 
 struct sockaddr_in get_sockaddr_in(int port)
 {

@@ -5,7 +5,7 @@
 ** main
 */
 
-#include "../server_config.h"
+#include "../include/server_config.h"
 
 int main(int ac, char **av)
 {

@@ -5,25 +5,43 @@
 ** accept_new_connection
 */
 
-#include "../server_config.h"
+#include "../include/server_config.h"
+
+static user_t *create_new_user(int new_socket)
+{
+    user_t *new_user = malloc(sizeof(user_t));
+
+    if (!new_user) {
+        perror("malloc failed for new user");
+        close(new_socket);
+        return NULL;
+    }
+    new_user->socket = new_socket;
+    new_user->is_logged_in = false;
+    new_user->next = NULL;
+    new_user->uuid = generate_uuid_string();
+    return new_user;
+}
 
 void accept_new_client(server_t *server)
 {
     int addrlen = sizeof(server->serv_addr);
     int new_socket = accept(server->sockfd,
         (struct sockaddr *)&server->serv_addr, (socklen_t *)&addrlen);
+    user_t *new_user;
+    user_t *current;
 
     if (new_socket < 0) {
         perror("accept");
-        exit(84);
+        exit(EXIT_FAILURE);
     }
-    for (int i = 0; i < MAX_CLIENTS; i++) {
-        if (server->client_sockets[i] == 0) {
-            server->client_sockets[i] = new_socket;
-            printf("New connection, socket fd is %d, ip is: %s, port: %d\n",
-                new_socket, inet_ntoa(server->serv_addr.sin_addr)
-                , ntohs(server->serv_addr.sin_port));
-            break;
-        }
+    new_user = create_new_user(new_socket);
+    if (server->users == NULL) {
+        server->users = new_user;
+    } else {
+        current = server->users;
+        while (current->next != NULL)
+            current = current->next;
+        current->next = new_user;
     }
 }

@@ -5,27 +5,47 @@
 ## Makefile
 ##
 
-NAME	=	myteams_server
+NAME    =   myteams_server
 
-CC		=	gcc
-RM		=	rm -f
+CC      =   gcc
+RM      =   rm -f
 
-SRCS	=	src/main.c 						\
-			src/my_server_loop.c 			\
-			src/update_max_fd.c 			\
-			src/init_server.c 				\
-			src/accept_new_client.c 		\
-			src/handle_client_activity.c	\
-			src/close_server.c				\
+SRCS    =   src/main.c                          \
+            src/my_server_loop.c                \
+            src/update_max_fd.c                 \
+            src/accept_new_client.c             \
+            src/handle_client_activity.c        \
+            src/dispatch_command.c              \
+            src/init_server.c                   \
+            src/close/close_server.c            \
+            src/close/close_user.c              \
+            src/generate_uuid.c                 \
+            src/user/user_private_message.c     \
+            src/user/remove_user_from_list.c    \
+            src/handler/handle_help.c           \
+            src/handler/handle_login.c          \
+            src/handler/handle_logout.c         \
+            src/handler/handle_users.c          \
+            src/handler/handle_user.c           \
+            src/handler/handle_send.c           \
+            src/handler/handle_messages.c       \
+            src/handler/handle_subscribe.c      \
+            src/handler/handle_subscribed.c     \
+            src/handler/handle_unsubscribe.c    \
+            src/handler/handle_use.c            \
+            src/handler/handle_create.c         \
+            src/handler/handle_list.c           \
+            src/handler/handle_info.c           \
 
-OBJS	=	$(SRCS:.c=.o)
+OBJS    =   $(SRCS:.c=.o)
 
-CFLAGS	=	-I./include -W -Wall -Wextra -Werror
+CFLAGS  =   -I./include -W -Wall -Wextra -I../libs/myteams -luuid
+LDFLAGS =   -L../libs/myteams -lmyteams
 
-all:	$(NAME)
+all:    $(NAME)
 
 $(NAME):	$(OBJS)
-	$(CC) -o $(NAME) $(OBJS) $(CFLAGS)
+	$(CC) -o $(NAME) $(OBJS) $(LDFLAGS) $(CFLAGS)
 
 clean:
 	$(RM) $(OBJS)
@@ -35,4 +55,4 @@ fclean:	clean
 
 re:	fclean all
 
-.PHONY:	all clean fclean re
+.PHONY: all clean fclean re

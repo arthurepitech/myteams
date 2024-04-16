@@ -5,35 +5,23 @@
 ** handle_client_activity
 */
 
-#include "../server_config.h"
+#include "../include/server_config.h"
 
-void manage_client_input(server_t *server, int i, char *buffer, int valread)
-{
-    for (int j = 0; j < MAX_CLIENTS; j++) {
-        if (server->client_sockets[j] != 0 && j != i) {
-            send(server->client_sockets[j], buffer, valread, 0);
-        }
-    }
-}
-
-void handle_client_disconnection(server_t *server, int i)
-{
-    close(server->client_sockets[i]);
-    printf("Client disconnected, fd %d\n", server->client_sockets[i]);
-    server->client_sockets[i] = 0;
-}
-
-void handle_client_activity(server_t *server, int i)
+void handle_client_activity(server_t *server, user_t *user)
 {
     char buffer[BUFFER_SIZE];
-    int valread = read(server->client_sockets[i], buffer, BUFFER_SIZE);
+    int valread;
 
+    if (user->socket <= 0)
+        return;
+    valread = read(user->socket, buffer, BUFFER_SIZE);
     if (valread == 0) {
-        handle_client_disconnection(server, i);
-    } else {
+        server_event_user_logged_out(user->uuid);
+        close_user(user);
+    } else if (valread > 0) {
         buffer[valread] = '\0';
-        printf("Client: %d sent message: %s",
-            server->client_sockets[i], buffer);
-        manage_client_input(server, i, buffer, valread);
+        dispatch_command(server, user, buffer);
+    } else {
+        perror("read error");
     }
 }
