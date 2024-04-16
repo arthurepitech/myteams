@@ -6,11 +6,19 @@
 */
 
 #include <uuid/uuid.h>
+#include <stdio.h>
+#include <stdlib.h>
 
-void generate_uuid(char *uuid_str)
+char *generate_uuid_string(void)
 {
-    uuid_t uuid;
+    uuid_t binuuid;
+    char *uuid_str = malloc(37);
 
-    uuid_generate_random(uuid);
-    uuid_unparse_lower(uuid, uuid_str);
+    if (uuid_str == NULL) {
+        fprintf(stderr, "Failed to allocate memory for UUID string.\n");
+        return NULL;
+    }
+    uuid_generate_random(binuuid);
+    uuid_unparse_lower(binuuid, uuid_str);
+    return uuid_str;
 }

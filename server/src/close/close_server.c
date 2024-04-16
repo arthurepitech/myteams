@@ -7,53 +7,69 @@
 
 #include "../../include/server_config.h"
 
-void close_teams_channels(server_t *server, int *rank)
+// Close and free a message list
+void close_messages(message_t *message)
 {
-    for (int i = 0; i < MAX_CHANNELS; i++) {
-        rank[1] = i;
-        free(server->teams[rank[0]].team_channels[rank[1]].channel_threads);
+    message_t *current = message;
+    message_t *next = NULL;
+
+    while (current) {
+        next = current->next;
+        free(current);
+        current = next;
     }
-    free(server->teams[rank[0]].team_channels);
 }
 
-void close_teams_users(server_t *server, int *rank)
+// Close and free threads, including their messages
+void close_threads(thread_t *thread)
 {
-    for (int i = 0; i < MAX_CLIENTS; i++) {
-        rank[1] = i;
-        free(server->teams[rank[0]].team_members[rank[1]].user_teams);
+    thread_t *current = thread;
+    thread_t *next = NULL;
+
+    while (current) {
+        next = current->next;
+        close_messages(current->replies);
+        free(current);
+        current = next;
     }
-    free(server->teams[rank[0]].team_members);
 }
 
-void close_teams(server_t *server)
+// Close and free channels, including their threads
+void close_channels(channel_t *channel)
 {
-    int *rank = {0};
+    channel_t *current = channel;
+    channel_t *next = NULL;
 
-    for (int i = 0; i < MAX_TEAMS; i++) {
-        rank[0] = i;
-        close_teams_users(server, rank);
-        close_teams_channels(server, rank);
+    while (current) {
+        next = current->next;
+        close_threads(current->threads);
+        free(current);
+        current = next;
     }
-    free(server->teams);
 }
 
-void close_users(server_t *server)
+// Close and free teams, including their channels
+void close_teams(team_t *team)
 {
-    int *rank = {0};
+    team_t *current = team;
+    team_t *next = NULL;
 
-    for (int i = 0; i < MAX_CLIENTS; i++) {
-        rank[0] = i;
-        if (SU_SOCKET(i) > 0)
-            close(SU_SOCKET(i));
-            close_user_teams(server, rank);
+    while (current) {
+        next = current->next;
+        close_channels(current->channels);
+        free(current);
+        current = next;
     }
-    free(server->users);
 }
 
 void close_server(server_t *server)
 {
+    if (server->teams)
+        close_teams(server->teams);
+    if (server->users)
+        close_users(server->users);
     close(server->sockfd);
-    close_users(server);
-    close_teams(server);
+    for (int i = 0; server->logs[i]; i++)
+        free(server->logs[i]);
     free(server);
 }

@@ -8,8 +8,8 @@
 all:
 	make -C server
 	make -C client
-	cp server/myteams_server .
-	cp client/myteams_cli .
+	mv server/myteams_server .
+	mv client/myteams_cli .
 
 clean:
 	make clean -C server
