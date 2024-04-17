@@ -9,6 +9,7 @@
 
 int handle_login(server_t *server, user_t *user, char **args)
 {
+    (void)server;
     if (args[1] == NULL) {
         dprintf(user->socket, "Usage: /login [username]\n");
         return 0;

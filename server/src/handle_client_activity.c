@@ -9,7 +9,7 @@
 
 void handle_client_activity(server_t *server, user_t *user)
 {
-    char buffer[BUFFER_SIZE];
+    char *buffer = malloc(sizeof(char) * BUFFER_SIZE);
     int valread;
 
     if (user->socket <= 0)

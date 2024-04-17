@@ -39,6 +39,8 @@ server_t *init_server(int port)
 
     server->sockfd = socket(AF_INET, SOCK_STREAM, 0);
     server->serv_addr = get_sockaddr_in(port);
+    server->users = NULL;
+    server->teams = NULL;
     if (server->sockfd < 0) {
         perror("ERROR opening socket");
         exit(84);

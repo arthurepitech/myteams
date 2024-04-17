@@ -28,69 +28,20 @@ command_entry_t command_table[] = {
 
 void free_args(char **args)
 {
-    for (int i = 0; args[i] != NULL; i++)
-        free(args[i]);
-    free(args);
+    if (!args)
+        return;
+    if (args[2] != NULL)
+        free(args[2]);
 }
 
-static char *extract_remaining_text(const char *input)
+int dispatch_command(server_t *server, user_t *user, char *input)
 {
-    if (!input)
-        return NULL;
-    while (isspace(*input))
-        input++;
-    if (*input)
-        return strdup(input);
-    return NULL;
-}
+    char **args = split_input(input);
+    int result = 0;
 
-static char *extract_next_word(const char **input)
-{
-    const char *start;
-
-    if (!input || !*input)
-        return NULL;
-    while (isspace(**input))
-        (*input)++;
-    start = *input;
-    while (**input && !isspace(**input))
-        (*input)++;
-    if (start != *input)
-        return strndup(start, *input - start);
-    return NULL;
-}
-
-static char **parse_command(const char *input)
-{
-    char **args = calloc(3, sizeof(char *));
-    const char *p = input;
-    char *word = NULL;
-
-    if (!input || !args)
-        return NULL;
-    for (int i = 0; i < 2; i++) {
-        word = extract_next_word(&p);
-        if (word)
-            args[i] = word;
-        else
-            break;
-    }
-    if (args[1])
-        args[2] = extract_remaining_text(p);
-    return args;
-}
-
-int dispatch_command(server_t *server, user_t *user, const char *input)
-{
-    char **args = parse_command(input);
-    int result;
-
-    if (!args || !args[0]) {
-        free_args(args);
-        return -1;
-    }
     for (int i = 0; command_table[i].command != NULL; i++) {
-        if (strcmp(args[0], command_table[i].command) == 0) {
+        if (strncmp(args[0], command_table[i].command
+            , strlen(args[0]) - 1) == 0) {
             result = command_table[i].handler(server, user, args);
             free_args(args);
             return result;

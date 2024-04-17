@@ -20,8 +20,10 @@ SRCS    =   src/main.c                          \
             src/close/close_server.c            \
             src/close/close_user.c              \
             src/generate_uuid.c                 \
+            src/split_input.c                   \
             src/user/user_private_message.c     \
             src/user/remove_user_from_list.c    \
+            src/user/subscription_managment.c   \
             src/handler/handle_help.c           \
             src/handler/handle_login.c          \
             src/handler/handle_logout.c         \
@@ -36,11 +38,16 @@ SRCS    =   src/main.c                          \
             src/handler/handle_create.c         \
             src/handler/handle_list.c           \
             src/handler/handle_info.c           \
+            src/find/find_channel_by_uuid.c     \
+            src/find/find_team_by_uuid.c        \
+            src/find/find_thread_by_uuid.c      \
+            src/find/find_user_by_uuid.c        \
+            src/find/find_message_by_uuid.c     \
 
 OBJS    =   $(SRCS:.c=.o)
 
 CFLAGS  =   -I./include -W -Wall -Wextra -I../libs/myteams -luuid
-LDFLAGS =   -L../libs/myteams -lmyteams -Wl,-rpath,$(PWD)/../libs/myteams
+LDFLAGS =   -L../libs/myteams -lmyteams -Wl,-rpath,$(PWD)/libs/myteams
 
 all:    $(NAME)
 

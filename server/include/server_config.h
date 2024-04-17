@@ -30,6 +30,9 @@
 #define MAX_DESCRIPTION_LENGTH 255
 #define MAX_BODY_LENGTH 512
 
+#define MAX_WORDS 3
+#define MAX_LENGTH 1024
+
 struct s_message;
 struct s_user;
 struct s_team;
@@ -37,33 +40,33 @@ struct s_channel;
 struct s_thread;
 
 typedef struct s_message {
-    char const *uuid;
-    char *user_uuid;
-    char body[MAX_BODY_LENGTH];
+    const char *uuid;
+    const char *user_uuid;
+    const char *body;
     struct s_message *next;
 } message_t;
 
 typedef struct s_thread {
-    char const *uuid;
-    char title[MAX_NAME_LENGTH];
-    char body[MAX_BODY_LENGTH];
+    const char *uuid;
+    const char *title;
+    const char *body;
     char *user_uuid;
     message_t *replies;
     struct s_thread *next;
 } thread_t;
 
 typedef struct s_channel {
-    char const *uuid;
-    char name[MAX_NAME_LENGTH];
-    char description[MAX_DESCRIPTION_LENGTH];
+    const char *uuid;
+    const char *name;
+    const char *description;
     thread_t *threads;
     struct s_channel *next;
 } channel_t;
 
 typedef struct s_team {
-    char const *uuid;
-    char name[MAX_NAME_LENGTH];
-    char description[MAX_DESCRIPTION_LENGTH];
+    const char *uuid;
+    const char *name;
+    const char *description;
     struct s_user *members;
     channel_t *channels;
     struct s_team *next;
@@ -78,8 +81,8 @@ typedef enum {
 
 typedef struct s_user {
     int socket;
-    char const *uuid;
-    char const *name;
+    const char *uuid;
+    const char *name;
     bool is_logged_in;
     bool is_connected;
     team_t *subscribed_teams;
@@ -116,37 +119,41 @@ void update_max_fd(server_t *server);
 void accept_new_client(server_t *server);
 /// call server_event_user_logged_in
 void handle_client_activity(server_t *server, user_t *user);
-int dispatch_command(server_t *server, user_t *user, const char *input);
+char **split_input(char *input);
+int dispatch_command(server_t *server, user_t *user, char *input);
 
 char *generate_uuid_string(void);
 
 void remove_user_from_list(server_t *server, user_t *user);
 // SUBSCRIPTION MANAGEMENT
-int subscribe_user_to_team(user_t *user, const char *team_uuid);
+int subscribe_user_to_team(server_t *server
+    , user_t *user, const char *team_uuid);
 /// call server_event_user_subscribed
-int unsubscribe_user_from_team(user_t *user, const char *team_uuid);
+int unsubscribe_user_from_team(server_t *server
+    , user_t *user, const char *team_uuid);
 /// call server_event_user_unsubscribed
+int is_user_subscribed_to_team(user_t *user, const char *team_uuid);
 
 message_t *send_private_message(user_t *sender, user_t *receiver
     , const char *body);
 /// call server_event_private_message_sended
 
 
-// Function prototypes for handling teams, channels, threads, and messages
-team_t *create_team(server_t *server, const char *name, const char *description
-    , const char *creator_uuid);
-/// call server_event_team_created
-channel_t *create_channel(team_t *team, const char *name
-    , const char *description);
-/// call server_event_channel_created
-thread_t *create_thread(channel_t *channel, const char *title, const char *body
-    , const char *creator_uuid);
-/// call server_event_thread_created
-message_t *create_reply(thread_t *thread, const char *body
-    , const char *creator_uuid);
-/// call server_event_reply_created
-void delete_message(thread_t *thread, const char *message_uuid);
+// Function prototypes for creating entities
+void create_team(server_t *server, user_t *user, char **args);
+void create_channel(team_t *team, const char *channel_name
+    , const char *channel_description);
+void create_thread(user_t *user, const char *thread_title
+    , const char *thread_body);
+void create_reply(user_t *user, const char *reply_body);
 
+
+// Function prototypes for finding entities
+team_t *find_team_by_uuid(server_t *server, const char *team_uuid);
+channel_t *find_channel_by_uuid(server_t *server, const char *channel_uuid);
+thread_t *find_thread_by_uuid(server_t *server, const char *thread_uuid);
+message_t *find_message_by_uuid(server_t *server, const char *message_uuid);
+user_t *find_user_by_uuid(server_t *server, const char *user_uuid);
 
 // Command handlers
 int handle_help(server_t *server, user_t *user, char **args);
