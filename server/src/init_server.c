@@ -46,6 +46,5 @@ server_t *init_server(int port)
     if (set_socket_options(server) == 84)
         return NULL;
     listen(server->sockfd, MAX_CLIENTS);
-    printf("Server listening on port %d\n", port);
     return server;
 }

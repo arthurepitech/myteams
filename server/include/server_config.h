@@ -16,6 +16,7 @@
 #include <arpa/inet.h>
 #include <stdbool.h>
 #include "../../libs/myteams/logging_server.h"
+#include "../../libs/myteams/logging_client.h"
 
 #define MAX_CLIENTS 300
 #define MAX_TEAMS 100
@@ -35,14 +36,14 @@ struct s_channel;
 struct s_thread;
 
 typedef struct s_message {
-    char *uuid;
+    char const *uuid;
     char *user_uuid;
     char body[MAX_BODY_LENGTH];
     struct s_message *next;
 } message_t;
 
 typedef struct s_thread {
-    char *uuid;
+    char const *uuid;
     char title[MAX_NAME_LENGTH];
     char body[MAX_BODY_LENGTH];
     char *user_uuid;
@@ -51,7 +52,7 @@ typedef struct s_thread {
 } thread_t;
 
 typedef struct s_channel {
-    char *uuid;
+    char const *uuid;
     char name[MAX_NAME_LENGTH];
     char description[MAX_DESCRIPTION_LENGTH];
     thread_t *threads;
@@ -59,7 +60,7 @@ typedef struct s_channel {
 } channel_t;
 
 typedef struct s_team {
-    char *uuid;
+    char const *uuid;
     char name[MAX_NAME_LENGTH];
     char description[MAX_DESCRIPTION_LENGTH];
     struct s_user *members;
@@ -76,8 +77,8 @@ typedef enum {
 
 typedef struct s_user {
     int socket;
-    char *uuid;
-    char *name;
+    char const *uuid;
+    char const *name;
     bool is_logged_in;
     bool is_connected;
     team_t *subscribed_teams;
