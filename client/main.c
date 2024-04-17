@@ -8,9 +8,12 @@ int main(int ac, char **av) {
     char *buffer;
     size_t buffer_size = 1024;
 
-    if (ac != 3) {
-        fprintf(stderr, "Usage: %s <port>\n", av[0]);
+    if (ac != 3 && strcmp(av[1], "-help") != 0) {
+        fprintf(stderr, "Usage: %s <ip> <port>\n", av[0]);
         return 84;
+    } else if (ac == 2 && strcmp(av[1], "-help") == 0) {
+        printf("USAGE: %s ip port\n", av[0]);
+        return 0;
     }
     port = atoi(av[2]);
     server_addr.sin_family = AF_INET;
