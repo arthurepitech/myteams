@@ -6,6 +6,7 @@ int main(int ac, char **av) {
     int server_fd;
     struct sockaddr_in server_addr;
     char *buffer;
+    size_t buffer_size = 1024;
 
     if (ac != 3) {
         fprintf(stderr, "Usage: %s <port>\n", av[0]);
@@ -14,7 +15,7 @@ int main(int ac, char **av) {
     port = atoi(av[2]);
     server_addr.sin_family = AF_INET;
     server_addr.sin_port = htons(port);
-    server_addr.sin_addr.s_addr = av[1];
+    server_addr.sin_addr.s_addr = inet_addr(av[1]);
     if (port <= 0) {
         fprintf(stderr, "Please provide a valid port number.\n");
         return 84;
@@ -23,7 +24,7 @@ int main(int ac, char **av) {
     connect(sockfd, (struct sockaddr *)&server_addr, sizeof(server_addr));
     if (sockfd < 0)
         return 84;
-    buffer = malloc(BUFFER_SIZE);
+    buffer = malloc(buffer_size);
     if (!buffer) {
         perror("Failed to allocate memory");
         close(sockfd);
@@ -43,7 +44,7 @@ int main(int ac, char **av) {
         }
 
         if (FD_ISSET(STDIN_FILENO, &read_fds)) {
-            if (getline(&buffer, BUFFER_SIZE, stdin) == -1) break;
+            if (getline(&buffer, &buffer_size, stdin) == -1) break;
             handle_command(sockfd, buffer);
         }
 

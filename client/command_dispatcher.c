@@ -1,5 +1,15 @@
 #include "include/client_functions.h"
 
+// Define the command array
+Command commands[] = {
+    {"/create", handle_create},
+    {"/login", handle_login},
+    {"/logout", handle_logout},
+    {"/list", handle_list},
+    {"/info", handle_info},
+    {NULL, NULL}  // Sentinel to mark the end of the array
+};
+
 void handle_command(int sockfd, char *buffer) {
     char *command = strtok(buffer, " ");
     for (int i = 0; commands[i].command != NULL; i++) {

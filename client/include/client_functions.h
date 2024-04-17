@@ -3,10 +3,15 @@
 #ifndef CLIENT_FUNCTIONS_H
 #define CLIENT_FUNCTIONS_H
 
-#include "../../server/include/server_config.h"
 #include <sys/socket.h>
+#include <sys/select.h>
+#include <netinet/in.h>
 #include <arpa/inet.h>
 #include <unistd.h>
+#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
 
 #define BUFFER_SIZE 1024
 
@@ -28,6 +33,8 @@ void handle_info(int sockfd, char *buffer);
 void handle_other_commands(int sockfd, char *buffer, char *command);
 void send_to_server(int sockfd, const char *message);
 void receive_from_server(int sockfd);
+int setup_connection(int port);
+void handle_command(int sockfd, char *buffer);
 
 // Event Functions Declarations
 void server_event_team_created(int sockfd, const char* team_uuid, const char* team_name, const char* user_uuid);
