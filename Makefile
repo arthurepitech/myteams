@@ -7,19 +7,14 @@
 
 all:
 	make -C server
-	make -C client
 	mv server/myteams_server .
-	mv client/myteams_cli .
 
 clean:
 	make clean -C server
-	make clean -C client
 
 fclean:
 	make fclean -C server
-	make fclean -C client
 	rm -f myteams_server
-	rm -f myteams_cli
 
 re: fclean all
 
