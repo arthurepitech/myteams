@@ -17,9 +17,11 @@ static user_t *create_new_user(int new_socket)
         return NULL;
     }
     new_user->socket = new_socket;
-    new_user->is_logged_in = false;
-    new_user->next = NULL;
     new_user->uuid = generate_uuid_string();
+    new_user->name = NULL;
+    new_user->is_logged_in = false;
+    new_user->is_connected = true;
+    new_user->next = NULL;
     return new_user;
 }
 
