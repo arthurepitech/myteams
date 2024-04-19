@@ -1,6 +1,7 @@
 #include "include/client_functions.h"
 
-void receive_from_server(int sockfd) {
+void receive_from_server(int sockfd)
+{
     char buffer[1024];
     int bytes_received;
 
@@ -15,7 +16,8 @@ void receive_from_server(int sockfd) {
     }
 }
 
-int setup_connection(int port) {
+int setup_connection(int port)
+{
     int sockfd = socket(AF_INET, SOCK_STREAM, 0);
     if (sockfd < 0) {
         perror("Cannot create socket");
