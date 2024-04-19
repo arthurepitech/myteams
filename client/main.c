@@ -1,6 +1,7 @@
 #include "include/client_functions.h"
 
-int main(int ac, char **av) {
+int main(int ac, char **av)
+{
     int port;
     int sockfd;
     int server_fd;

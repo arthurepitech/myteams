@@ -10,7 +10,8 @@ Command commands[] = {
     {NULL, NULL}  // Sentinel to mark the end of the array
 };
 
-void handle_command(int sockfd, char *buffer) {
+void handle_command(int sockfd, char *buffer)
+{
     char *command = strtok(buffer, " ");
     for (int i = 0; commands[i].command != NULL; i++) {
         if (strcmp(command, commands[i].command) == 0) {
