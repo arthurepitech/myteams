@@ -1,0 +1,41 @@
+/*
+** EPITECH PROJECT, 2024
+** myteams
+** File description:
+** client_info
+*/
+
+#pragma once
+
+#include "../../libs/myteams/logging_client.h"
+#include <arpa/inet.h>
+#include <netinet/in.h>
+#include <stdio.h>
+#include <unistd.h>
+#include <string.h>
+#include <stdlib.h>
+
+typedef struct s_client {
+    int sockfd;
+    struct sockaddr_in server_addr;
+    char *buffer;
+    size_t buffer_size;
+    fd_set read_fds;
+} client_t;
+
+typedef struct s_command_handler {
+    char *command;
+    void (*handler)(client_t *);
+} command_handler_t;
+
+int initialize_client(client_t *client, char *ip, int port);
+int setup_connection(void);
+void main_loop(client_t *client);
+void cleanup_client(client_t *client);
+void command_handler(client_t *client);
+
+void send_to_server(int sockfd, const char *message);
+char **receive_from_server(int sockfd);
+
+void handle_login(client_t *client);
+void handle_logout(client_t *client);
