@@ -7,6 +7,7 @@
 
 #include "../include/client_info.h"
 
+
 void main_loop(client_t *client)
 {
     int max_fd = client->sockfd + 1;

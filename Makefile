@@ -27,7 +27,6 @@ clean:
 	rm -f myteams_server myteams_cli
 
 fclean: clean
-	make fclean -C libs/myteams
 	rm -f myteams_server myteams_cli
 
 re: fclean all

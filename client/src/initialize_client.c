@@ -24,10 +24,6 @@ client_t *initialize_client(char *ip, int port)
         return NULL;
     }
     client->buffer = malloc(client->buffer_size);
-    if (!client->buffer) {
-        perror("Failed to allocate buffer");
-        return NULL;
-    }
     FD_ZERO(&client->read_fds);
     return client;
 }

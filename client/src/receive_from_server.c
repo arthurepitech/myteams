@@ -10,6 +10,7 @@
 int get_num_elements(char *array)
 {
     int num_elements = 0;
+
     for (int i = 0; array[i] != '\0'; i++) {
         if (array[i] == ':')
             num_elements++;
