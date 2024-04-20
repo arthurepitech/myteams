@@ -54,7 +54,7 @@ char **my_str_to_word_array(char *input)
         word_length = end - current;
         args[word_index] = malloc(word_length + 1);
         strncpy(args[word_index], current, word_length);
-        args[word_index][word_length] = '\0';
+        // args[word_index][word_length] = '\0';
         current = skip_spaces(end);
     }
     args[word_index] = NULL;

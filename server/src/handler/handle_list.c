@@ -56,8 +56,6 @@ void list_teams(server_t *server, user_t *user)
         strcat(output, current->name);
         strcat(output, ":");
         strcat(output, current->description);
-        tmp = strlen(output);
-        output[tmp] = '\0';
         strcat(output, ":");
         strcat(output, current->uuid);
         if (current->next != NULL)

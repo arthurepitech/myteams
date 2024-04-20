@@ -19,7 +19,7 @@ SRCS    =   src/main.c                          \
 OBJS    =   $(SRCS:.c=.o)
 
 CFLAGS  =   -I./include -W -Wall -Wextra -I../libs/myteams -luuid
-LDFLAGS =   -L../libs/myteams -lmyteams -Wl,-rpath,..//libs/myteams
+LDFLAGS =   -L../libs/myteams -lmyteams -Wl,-rpath,./libs/myteams
 
 all:    $(NAME)
 

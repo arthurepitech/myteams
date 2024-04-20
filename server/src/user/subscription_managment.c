@@ -11,7 +11,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-int is_user_subscribed_to_team(server_t *server, user_t *user, const char *team_uuid)
+int is_user_subscribed_to_team(server_t *server, user_t *user
+    , const char *team_uuid)
 {
     team_t *team = find_team_by_uuid(server, team_uuid);
 
@@ -30,20 +31,12 @@ int subscribe_user_to_team(server_t *server, user_t *user
 {
     team_t *team = find_team_by_uuid(server, team_uuid);
 
-    if (!team) {
-        printf("team not found\n");
-        return -1;
-    }
     if (!team || is_user_subscribed_to_team(server, user, team_uuid)) {
-        printf("user already subscribed\n");
         return -1;
     }
-    printf("team found\n");
     if (team->members == NULL) {
-        printf("team members is null\n");
         team->members = user;
     } else {
-        printf("team members is not null\n");
         while (team->members->next != NULL)
             team->members = team->members->next;
         team->members->next = user;

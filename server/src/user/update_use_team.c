@@ -14,9 +14,9 @@ void update_use_team(server_t *server, user_t *user)
 
     while (team != NULL) {
         if (team->uuid == user->current_team->uuid) {
-            // team_member = team->members;
-            // team = user->current_team;
-            // team->members = team_member;
+            team_member = team->members;
+            team = user->current_team;
+            team->members = team_member;
             return;
         }
         team = team->next;

@@ -17,7 +17,6 @@ char *my_output_update(char *output, const char *string_to_add)
     for (i = 0; output[i] != '\0'; i++);
     for (j = 0; string_to_add[j] != '\0'; j++)
         output[i + j] = string_to_add[j];
-    output[i + j] = '\0';
     return output;
 }
 
@@ -35,6 +34,8 @@ char *get_info_of_subscribed_teams(team_t *team, user_t *user)
             output = my_output_update(output, team->name);
             output = my_output_update(output, ":");
             output = my_output_update(output, team->description);
+            output = my_output_update(output, ";");
+            dprintf(user->socket, "%s", output);
             return output;
         }
         current = current->next;
@@ -76,7 +77,7 @@ char *get_info_of_subscribed_client(user_t *user)
 
 int specific_team(server_t *server, user_t *user, char **args)
 {
-    team_t *current = current = find_team_by_uuid(server, args[1]);
+    team_t *current = find_team_by_uuid(server, args[1]);
 
     if (current == NULL) {
         dprintf(user->socket, "error_unknown_team\n");
@@ -91,7 +92,7 @@ int specific_team(server_t *server, user_t *user, char **args)
 int handle_subscribed(server_t *server, user_t *user, char **args)
 {
     team_t *current = server->teams;
-    char *text_to_send = malloc(sizeof(char) * 1000);
+    char *text_to_send = NULL;
 
     if (args[1] != NULL)
         return specific_team(server, user, args);
@@ -99,12 +100,9 @@ int handle_subscribed(server_t *server, user_t *user, char **args)
         return -1;
     while (current != NULL) {
         if (scan_team_members(current, user) == 1) {
-            text_to_send = my_output_update(text_to_send,
-                get_info_of_subscribed_teams(current, user));
-            text_to_send = my_output_update(text_to_send, "|");
+            get_info_of_subscribed_teams(current, user);
         }
         current = current->next;
     }
-    dprintf(user->socket, "%s", text_to_send);
     return 0;
 }

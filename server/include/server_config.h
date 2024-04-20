@@ -33,6 +33,11 @@
 #define MAX_WORDS 3
 #define MAX_LENGTH 1024
 
+#define CUR_REP user->current_team->channels->threads->replies
+#define CUR_TH user->current_team->channels->threads
+#define CUR_CH user->current_team->channels
+#define CUR_TE user->current_team
+
 struct s_message;
 struct s_user;
 struct s_team;
@@ -153,7 +158,8 @@ channel_t *find_channel_by_uuid(server_t *server, const char *channel_uuid);
 thread_t *find_thread_by_uuid(server_t *server, const char *thread_uuid);
 message_t *find_message_by_uuid(server_t *server, const char *message_uuid);
 user_t *find_user_by_uuid(server_t *server, const char *user_uuid);
-channel_t *find_channel_in_team_by_uuid(team_t *team, const char *channel_uuid);
+channel_t *find_channel_in_team_by_uuid(team_t *team
+    , const char *channel_uuid);
 
 // Command handlers
 int handle_help(server_t *server, user_t *user, char **args);
