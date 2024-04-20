@@ -5,21 +5,31 @@
 ## Makefile
 ##
 
-all:
-	make -C server
-	mv server/myteams_server .
+CC = gcc
+LIBS = -Llibs/myteams -lmyteams
+
+all: server client
 
 server:
 	make -C server
 	mv server/myteams_server .
 
+client:
+	make -C client
+	mv client/myteams_cli .
+
+lib:
+	make -C libs/myteams
+
 clean:
 	make clean -C server
+	make clean -C client
+	rm -f myteams_server myteams_cli
 
-fclean:
-	make fclean -C server
-	rm -f myteams_server
+fclean: clean
+	make fclean -C libs/myteams
+	rm -f myteams_server myteams_cli
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all server client lib clean fclean re

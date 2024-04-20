@@ -1,47 +1,38 @@
-# Compiler and Compiler Flags
-CC = gcc
-CFLAGS = -Wall -g -I./include
+##
+## EPITECH PROJECT, 2024
+## myteams
+## File description:
+## Makefile
+##
 
-# Directories
-SRC_DIR = .
-OBJ_DIR = obj
+NAME    =   myteams_cli
 
-# Executable Name
-EXEC_NAME = main
+CC      =   gcc
+RM      =   rm -f
 
-# Source and Object Files
-SOURCES = $(wildcard $(SRC_DIR)/*.c)
-OBJECTS = $(SOURCES:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+SRCS    =   src/main.c                          \
+			src/command_dispatcher.c			\
+			src/utility_functions.c				\
+			src/command_handlers.c				\
+			src/network_utilities.c				\
 
-# Default Target
-all: $(EXEC_NAME)
+OBJS    =   $(SRCS:.c=.o)
 
-# Linking
-$(EXEC_NAME): $(OBJECTS)
-	$(CC) $(OBJECTS) -o $@
+CFLAGS  =   -I./include -W -Wall -Wextra -I../libs/myteams -luuid
+LDFLAGS =   -L../libs/myteams -lmyteams -Wl,-rpath,..//libs/myteams
 
-# Compiling
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
-	@mkdir -p $(OBJ_DIR)
-	$(CC) $(CFLAGS) -c $< -o $@
+all:    $(NAME)
 
-# Clean Up
+$(NAME):	$(OBJS)
+	$(CC) -o $(NAME) $(OBJS) $(LDFLAGS) $(CFLAGS)
+
 clean:
-	@rm -rf $(OBJ_DIR)
-	@echo "Cleaned object files."
+	$(RM) $(OBJS)
 
-# Full Clean Up
-fclean: clean
-	rm -f $(EXEC_NAME)
-	@echo "Cleaned all compiled files."
+fclean:	clean
+	$(RM) $(NAME)
 
-# Recompile
-re: fclean all
+re:	fclean all
 
-# Include dependencies
--include $(OBJECTS:.o=.d)
+.PHONY: all clean fclean re
 
-# Generate dependencies
-$(OBJ_DIR)/%.d: $(SRC_DIR)/%.c
-	@mkdir -p $(OBJ_DIR)
-	@$(CC) $(CFLAGS) -MM -MT $(@:.d=.o) $< > $@
