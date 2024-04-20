@@ -17,13 +17,13 @@ void handle_use(client_t *client)
         client_error_unauthorized();
         return;
     }
-    if (response[0] == "TEAM_CONTEXT")
+    if (strncmp(response[0], "TEAM_CONTEXT", 11) == 0)
         client->context_level = TEAM_CONTEXT;
-    if (response[0] == "CHANNEL_CONTEXT")
+    if (strncmp(response[0], "CHANNEL_CONTEXT", 14) == 0)
         client->context_level = CHANNEL_CONTEXT;
-    if (response[0] == "THREAD_CONTEXT")    
+    if (strncmp(response[0], "THREAD_CONTEXT", 13) == 0)
         client->context_level = THREAD_CONTEXT;
-    if (response[0] == "NO_CONTEXT")
+    if (strncmp(response[0], "NO_CONTEXT", 10) == 0)
         client->context_level = NO_CONTEXT;
     return;
 }

@@ -10,55 +10,24 @@
 void handle_info(client_t *client)
 {
     char **response = NULL;
-    int i = 0;
-    int j = 1;
-    int k = 2;
-    int a = 3;
-    int b = 4;
-
+    
     send_to_server(client->sockfd, client->buffer);
     response = receive_from_server(client->sockfd);
     if (client->context_level == NO_CONTEXT) {
-        for (int z = 0; response[z + 2] != NULL; z += 3) {
+        for (int i = 0, j = 1, k = 2; response[i] != NULL; i += 3, j += 3, k += 3)
             client_print_user(response[i], response[j], response[k]);
-            i += 3;
-            j += 3;
-            k += 3;
-        }
-        i = 0;
-        j = 1;
-        k = 2;
     }
     if (client->context_level == TEAM_CONTEXT) {
-        for (int z = 0; response[z + 2] != NULL; z += 3) {
+        for (int i = 0, j = 1, k = 2; response[i] != NULL; i += 3, j += 3, k += 3)
             client_print_team(response[i], response[j], response[k]);
-            i += 3;
-            j += 3;
-            k += 3;
-        }
-        i = 0;
-        j = 1;
-        k = 2;
     }
     if (client->context_level == CHANNEL_CONTEXT) {
-        for (int z = 0; response[z + 2] != NULL; z += 3) {
+        for (int i = 0, j = 1, k = 2; response[i] != NULL; i += 3, j += 3, k += 3)
             client_print_channel(response[i], response[j], response[k]);
-            i += 3;
-            j += 3;
-            k += 3;
-        }
-        i = 0;
-        j = 1;
-        k = 2;
     }
     if (client->context_level == THREAD_CONTEXT) {
-        for (int z = 0; response[z + 4] != NULL; z += 5) {
-            client_print_thread(response[i], response[j], response[k]
-                , response[a], response[b]);
-            i += 3;
-            j += 3;
-            k += 3;
-        }
+        for (int i = 0, j = 1, k = 2, a = 3, b = 4; response[i] != NULL; i += 5, j += 5, k += 5, a += 5, b += 5)
+            client_print_thread(response[i], response[j], convert_string_to_time(response[k]), response[a], response[b]);
     }
     return;
 }

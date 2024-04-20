@@ -22,6 +22,8 @@ SRCS    =   src/main.c                          \
             src/generate_uuid.c                 \
             src/my_str_to_word_array.c          \
             src/split_input.c                   \
+            src/send_formatted_output.c         \
+            src/convert_time_to_string.c        \
             src/user/update_use_team.c          \
             src/user/user_private_message.c     \
             src/user/remove_user_from_list.c    \

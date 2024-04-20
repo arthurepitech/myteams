@@ -64,3 +64,4 @@ void handle_users(client_t *client);
 void handle_user(client_t *client);
 void handle_help(client_t *client);
 
+time_t convert_string_to_time(const char *time_string);

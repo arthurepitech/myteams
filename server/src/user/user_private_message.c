@@ -25,6 +25,6 @@ message_t *send_private_message(user_t *sender, user_t *receiver
     new_message->timestamp = time(NULL);
     receiver->private_message = new_message;
     server_event_private_message_sended(sender->uuid, receiver->uuid, body);
-    dprintf(receiver->socket, "%s:%s:", receiver->uuid, body);
+    dprintf(receiver->socket, "%s;%s:", receiver->uuid, body);
     return new_message;
 }

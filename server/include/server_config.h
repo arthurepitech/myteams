@@ -128,6 +128,8 @@ int get_nb_words(char *input);
 char **my_str_to_word_array(char *input);
 int dispatch_command(server_t *server, user_t *user, char *input);
 
+void send_formatted_output(int socket, char *output);
+
 char *generate_uuid_string(void);
 void update_use_team(server_t *server, user_t *user);
 void remove_user_from_list(server_t *server, user_t *user);
@@ -191,3 +193,5 @@ void close_user(user_t *user);
 // Server state persistence
 int save_server_state(const server_t *server);
 int load_server_state(server_t *server);
+
+char *convert_time_to_string(time_t time);

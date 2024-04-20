@@ -7,101 +7,57 @@
 
 #include "../../include/server_config.h"
 
-char *my_output_update(char *output, const char *string_to_add)
-{
-    int i = 0;
-    int j = 0;
 
-    if (output == NULL)
-        return (char *)string_to_add;
-    for (i = 0; output[i] != '\0'; i++);
-    for (j = 0; string_to_add[j] != '\0'; j++)
-        output[i + j] = string_to_add[j];
-    return output;
+void send_error_unknown_team(int socket, const char *team_uuid)
+{
+    char message[256];
+    snprintf(message, sizeof(message), "error_unknown_team;%s\n", team_uuid);
+    send_formatted_output(socket, message);
 }
 
-char *get_info_of_subscribed_teams(team_t *team, user_t *user)
+void list_all_teams(server_t *server, user_t *user)
 {
-    char *output = NULL;
-    user_t *current = team->members;
+    team_t *current = server->teams;
+    char output[1024] = {0};
+    char buffer[256];
 
-    if (current == NULL)
-        return NULL;
     while (current != NULL) {
-        if (strcmp(current->uuid, user->uuid) == 0) {
-            output = my_output_update(output, team->uuid);
-            output = my_output_update(output, ":");
-            output = my_output_update(output, team->name);
-            output = my_output_update(output, ":");
-            output = my_output_update(output, team->description);
-            dprintf(user->socket, "%s:", output);
-            return output;
-        }
+        snprintf(buffer, sizeof(buffer), "%s;%s;%s\n", current->uuid
+            , current->name, current->description);
+        strncat(output, buffer, sizeof(output) - strlen(output) - 1);
         current = current->next;
     }
-    return NULL;
+    send_formatted_output(user->socket, output);
 }
 
-int scan_team_members(team_t *current, user_t *user)
+void list_subscribed_users_of_team(server_t *server, user_t *user
+    , const char *team_uuid)
 {
-    user_t *current_user = current->members;
+    team_t *team = find_team_by_uuid(server, team_uuid);
+    user_t *current = NULL;
+    char output[1024] = {0};
+    char buffer[256];
 
-    while (current_user != NULL) {
-        if (strcmp(current_user->uuid, user->uuid) == 0)
-            return 1;
-        current_user = current_user->next;
+    if (!team) {
+        send_error_unknown_team(user->socket, team_uuid);
+        return;
     }
-    return 0;
-}
-
-char *get_info_of_subscribed_client(user_t *user)
-{
-    char *output = NULL;
-
-    while (user != NULL) {
-        output = my_output_update(output, user->uuid);
-        output = my_output_update(output, ":");
-        output = my_output_update(output, user->name);
-        output = my_output_update(output, ":");
-        if (user->is_logged_in == true)
-            output = my_output_update(output, "1");
-        else
-            output = my_output_update(output, "0");
-        if (user->next != NULL)
-            output = my_output_update(output, "|");
-        user = user->next;
+    current = team->members;
+    while (current != NULL) {
+        snprintf(buffer, sizeof(buffer), "%s;%s;%d\n", current->uuid
+            , current->name, current->is_logged_in);
+        strncat(output, buffer, sizeof(output) - strlen(output) - 1);
+        current = current->next;
     }
-    return output;
-}
-
-int specific_team(server_t *server, user_t *user, char **args)
-{
-    team_t *current = find_team_by_uuid(server, args[1]);
-
-    if (current == NULL) {
-        dprintf(user->socket, "error_unknown_team\n");
-        return -1;
-    } else {
-        dprintf(user->socket, "%s\n",
-            get_info_of_subscribed_client(current->members));
-        return 0;
-    }
+    send_formatted_output(user->socket, output);
 }
 
 int handle_subscribed(server_t *server, user_t *user, char **args)
 {
-    team_t *current = server->teams;
-    char *text_to_send = NULL;
-
-    if (args[1] != NULL)
-        return specific_team(server, user, args);
-    if (current == NULL)
-        return -1;
-    while (current != NULL) {
-        if (scan_team_members(current, user) == 1) {
-            get_info_of_subscribed_teams(current, user);
-        }
-        current = current->next;
+    if (args[1] == NULL) {
+        list_all_teams(server, user);
+    } else {
+        list_subscribed_users_of_team(server, user, args[1]);
     }
     return 0;
 }

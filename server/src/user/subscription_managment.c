@@ -32,7 +32,7 @@ int subscribe_user_to_team(server_t *server, user_t *user
     team_t *team = find_team_by_uuid(server, team_uuid);
 
     if (team == NULL) {
-        dprintf(user->socket, "error_unknown_team:%s:", team_uuid);
+        dprintf(user->socket, "error_unknown_team;%s\n", team_uuid);
         return -1;
     }
     if (team->members == NULL) {
@@ -43,7 +43,7 @@ int subscribe_user_to_team(server_t *server, user_t *user
         team->members->next = user;
     }
     server_event_user_subscribed(team->uuid, user->uuid);
-    dprintf(user->socket, "%s:%s:", user->uuid, team->uuid);
+    dprintf(user->socket, "%s;%s\n", user->uuid, team->uuid);
     return 0;
 }
 
@@ -61,7 +61,7 @@ int unsubscribe_user_from_team(server_t *server, user_t *user
             team->members = team->members->next;
             user->context_level = NO_CONTEXT;
             server_event_user_unsubscribed(team->uuid, user->uuid);
-            dprintf(user->socket, "%s:%s:", user->uuid, team->uuid);
+            dprintf(user->socket, "%s;%s\n", user->uuid, team->uuid);
             return 0;
         }
         team->members = team->members->next;

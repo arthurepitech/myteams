@@ -6,7 +6,6 @@
 */
 
 #include "../include/server_config.h"
-#include <ctype.h>
 
 command_entry_t command_table[] = {
     {"/help", handle_help},
@@ -33,53 +32,39 @@ void free_args(char **args)
     free(args);
 }
 
-void command_done(server_t *server, user_t *user, char **args)
+int handle_authorization_and_execute(server_t *server
+    , user_t *user, char **args, int cmd_index)
 {
-    user_t *current_user = server->users;
-
-    while (current_user != NULL) {
-        if (current_user->socket == user->socket) {
-            current_user->context_level = user->context_level;
-            return;
-        }
-        current_user = current_user->next;
+    if (!user->is_logged_in && cmd_index > 1) {
+        send_formatted_output(user->socket, "error_unauthorized\n");
+        return -1;
     }
-    free_args(args);
+    return command_table[cmd_index].handler(server, user, args);
 }
 
-int compare_command(char **args, char *input, char *command)
+int process_command(server_t *server, user_t *user, char **args)
 {
-    if (args[0] == NULL)
-        return -1;
-    if (args[1] == NULL) {
-        if (strncmp(args[0], command, strlen(command)) == 0)
-            return 0;
-        return -1;
+    int result = -1;
+
+    for (int i = 0; command_table[i].command != NULL; i++) {
+        if (strcmp(args[0], command_table[i].command) == 0) {
+            result = handle_authorization_and_execute(server, user, args, i);
+            break;
+        }
     }
-    if (strcmp(args[0], command) == 0)
-        return 0;
-    return -1;
+    return result;
 }
 
 int dispatch_command(server_t *server, user_t *user, char *input)
 {
-    char *to_parse = strtok(input, "\n");
-    char **args = split_input(to_parse);
-    int result = 0;
+    char *to_parse;
+    char **args;
+    int result = -1;
 
-    for (int i = 0; command_table[i].command != NULL; i++) {
-        if (compare_command(args, input, command_table[i].command) == 0
-            && user->is_logged_in == false && i > 2) {
-            write(user->socket, "error_unauthorized:", 19);
-            command_done(server, user, args);
-            return result;
-        }
-        if (compare_command(args, input, command_table[i].command) == 0) {
-            result = command_table[i].handler(server, user, args);
-            command_done(server, user, args);
-            return result;
-        }
-    }
+    to_parse = strtok(input, "\n");
+    args = split_input(to_parse);
+    if (args && args[0])
+        result = process_command(server, user, args);
     free_args(args);
-    return -1;
+    return result;
 }

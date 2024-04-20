@@ -65,7 +65,7 @@ char **get_tab(char *str)
     char *token;
     int t = 0;
     // Get the first token and then loop through the rest
-    while ((token = strtok(str, ":\n")) != NULL) {
+    while ((token = strtok(str, ";\n")) != NULL) {
         tab[t] = malloc(strlen(token) + 1);
         strcpy(tab[t], token);
         t++;
@@ -88,7 +88,7 @@ int get_number_of_elements(char *array)
     if (array == NULL || array[0] == '\0')
         return 0;
     for (int i = 0; array[i] != '\0'; i++) {
-        if (array[i] == ':' || array[i] == '\n')
+        if (array[i] == ';' || array[i] == '\n')
             num_elements++;
     }
     return num_elements + 1;
