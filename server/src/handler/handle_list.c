@@ -9,48 +9,69 @@
 
 void list_replies(server_t *server, user_t *user)
 {
-    message_t *current = user->current_team->channels->threads->replies;
+    thread_t *current = user->current_team->channels->threads;
+    char *output = calloc(1000, sizeof(char));
 
     while (current != NULL) {
-        dprintf(user->socket, "Message: %s\n", current->body);
-        dprintf(user->socket, "Message uuid: %s\n", current->uuid);
-        dprintf(user->socket, "User name: %s\n"
-            , find_user_by_uuid(server, current->user_uuid)->name);
-        dprintf(user->socket, "User uuid: %s\n", current->user_uuid);
+        strcat(output, current->uuid);
+        strcat(output, ":");
+        strcat(output, current->user_uuid);
+        strcat(output, ":");
+        strcat(output, current->timestamp);
+        strcat(output, ":");
+        strcat(output, current->body);
+        if (current->next != NULL)
+            strcat(output, "\n");
         current = current->next;
     }
+    dprintf(user->socket, "%s\n", output);
+    free(output);
 }
 
 void list_threads(server_t *server, user_t *user)
 {
     thread_t *current = user->current_team->channels->threads;
+    char *output = calloc(1000, sizeof(char));
 
     while (current != NULL) {
-        dprintf(user->socket, "Thread title: %s\n", current->title);
-        dprintf(user->socket, "Thread message: %s\n", current->body);
-        dprintf(user->socket, "Thread uuid: %s\n", current->uuid);
+        strcat(output, current->uuid);
+        strcat(output, ":");
+        strcat(output, current->user_uuid);
+        strcat(output, ":");
+        strcat(output, current->timestamp);
+        strcat(output, ":");
+        strcat(output, current->body);
+        if (current->next != NULL)
+            strcat(output, "\n");
         current = current->next;
     }
+    dprintf(user->socket, "%s\n", output);
+    free(output);
 }
 
 void list_channels(server_t *server, user_t *user)
 {
     channel_t *current = user->current_team->channels;
+    char *output = calloc(1000, sizeof(char));
 
     while (current != NULL) {
-        dprintf(user->socket, "Channel name: %s\n", current->name);
-        dprintf(user->socket, "Channel description: %s\n"
-            , current->description);
-        dprintf(user->socket, "Channel uuid: %s\n", current->uuid);
+        strcat(output, current->uuid);
+        strcat(output, ":");
+        strcat(output, current->name);
+        strcat(output, ":");
+        strcat(output, current->description);
+        if (current->next != NULL)
+            strcat(output, "\n");
         current = current->next;
     }
+    dprintf(user->socket, "%s\n", output);
+    free(output);
 }
 
 void list_teams(server_t *server, user_t *user)
 {
     team_t *current = server->teams;
     char *output = calloc(1000, sizeof(char));
-    int tmp = 0;
 
     while (current != NULL) {
         strcat(output, current->name);
@@ -59,7 +80,7 @@ void list_teams(server_t *server, user_t *user)
         strcat(output, ":");
         strcat(output, current->uuid);
         if (current->next != NULL)
-            strcat(output, "|");
+            strcat(output, "\n");
         current = current->next;
     }
     dprintf(user->socket, "%s\n", output);

@@ -52,7 +52,7 @@ void create_thread(server_t *server, user_t *user, char **args)
     update_use_team(server, user);
     server_event_thread_created(CUR_CH->uuid,
         new_thread->uuid, user->uuid, new_thread->title, new_thread->body);
-    dprintf(user->socket, "%s:%s:%s:%s:%s", new_thread->uuid, user->uuid,
+    dprintf(user->socket, "%s:%s:%s:%s:%s\n", new_thread->uuid, user->uuid,
         new_thread->timestamp, new_thread->title, new_thread->body);
 }
 
@@ -76,7 +76,7 @@ void create_channel(server_t *server, user_t *user, char **args)
     update_use_team(server, user);
     server_event_channel_created(CUR_TE->uuid, new_channel->uuid,
         new_channel->name);
-    dprintf(user->socket, "%s:%s:%s", new_channel->uuid, new_channel->name,
+    dprintf(user->socket, "%s:%s:%s\n", new_channel->uuid, new_channel->name,
         new_channel->description);
 }
 
@@ -100,7 +100,7 @@ void create_team(server_t *server, user_t *user, char **args)
         current_team->next = new_team;
     }
     server_event_team_created(new_team->uuid, args[1], user->uuid);
-    dprintf(user->socket, "%s:%s:%s", new_team->uuid, new_team->name
+    dprintf(user->socket, "%s:%s:%s\n", new_team->uuid, new_team->name
         , new_team->description);
 }
 

@@ -12,10 +12,15 @@ int handle_user(server_t *server, user_t *user, char **args)
     user_t *user_to_send = find_user_by_uuid(server, args[1]);
 
     if (user_to_send) {
-        dprintf(user->socket, "%s:%s:%d\n", user_to_send->uuid
-            , user_to_send->name, user_to_send->is_logged_in);
+        if (user_to_send->is_logged_in == true) {
+            dprintf(user->socket, "%s:%s:1\n", user_to_send->uuid
+            , user_to_send->name);
+        } else {
+            dprintf(user->socket, "%s:%s:0\n", user_to_send->uuid
+            , user_to_send->name);
+        }
     } else {
-        dprintf(user->socket, "error_unknown_user\n");
+        dprintf(user->socket, "error_unknown_user:%s\n", args[1]);
         return -1;
     }
 }

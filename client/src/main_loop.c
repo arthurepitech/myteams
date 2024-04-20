@@ -25,7 +25,7 @@ void main_loop(client_t *client)
         }
         if (FD_ISSET(STDIN_FILENO, &current_fds)) {
             if (getline(&client->buffer, &client->buffer_size, stdin) == -1)
-                break; // Handle STDIN reading
+                break;
             command_handler(client);
         }
     }

@@ -10,6 +10,7 @@
 command_handler_t command_table[] = {
     {"/login", handle_login},
     {"/logout", handle_logout},
+    {"/help", handle_help},
     {"/create", handle_create},
     {"/list", handle_list},
     {"/info", handle_info},
@@ -21,7 +22,6 @@ command_handler_t command_table[] = {
     {"/subscribed", handle_subscribed},
     {"/unsubscribe", handle_unsubscribe},
     {"/use", handle_use},
-    {"/help", handle_help},
     {NULL, NULL}  // Sentinel to mark the end of the array
 };
 
@@ -30,8 +30,16 @@ void command_handler(client_t *client)
     client->buffer = strtok(client->buffer, "\n");
     for (int i = 0; command_table[i].command != NULL; i++) {
         if (strncmp(client->buffer, command_table[i].command
+            , strlen(command_table[i].command)) == 0
+            && client->is_logged == false && i > 2) {
+            client_error_unauthorized();
+            free(client->buffer);
+            return;
+        }
+        if (strncmp(client->buffer, command_table[i].command
             , strlen(command_table[i].command)) == 0) {
             command_table[i].handler(client);
+            free(client->buffer);
             return;
         }
     }

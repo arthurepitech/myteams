@@ -18,6 +18,13 @@
 #include <sys/select.h>
 #include <stdbool.h>
 
+typedef enum {
+    NO_CONTEXT,
+    TEAM_CONTEXT,
+    CHANNEL_CONTEXT,
+    THREAD_CONTEXT
+} context_level_t;
+
 typedef struct s_client {
     bool is_logged;
     int sockfd;
@@ -25,6 +32,7 @@ typedef struct s_client {
     char *buffer;
     size_t buffer_size;
     fd_set read_fds;
+    context_level_t context_level;
 } client_t;
 
 typedef struct s_command_handler {

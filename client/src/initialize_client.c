@@ -13,6 +13,7 @@ client_t *initialize_client(char *ip, int port)
 
     client->sockfd = setup_connection();
     client->is_logged = true;
+    client->context_level= NO_CONTEXT;
     if (client->sockfd < 0)
         return NULL;
     client->server_addr.sin_family = AF_INET;

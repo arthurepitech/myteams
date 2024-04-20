@@ -13,6 +13,14 @@ void handle_create(client_t *client)
 
     send_to_server(client->sockfd, client->buffer);
     response = receive_from_server(client->sockfd);
-    client_event_team_created(response[0], response[1], response[2]);
-    //remplacer sa par un ensemble de if basé sur le contexte
+    if (client->context_level == NO_CONTEXT)
+        client_print_team_created(response[0], response[1], response[2]);
+    if (client->context_level == TEAM_CONTEXT)
+        client_print_channel_created(response[0], response[1], response[2]);
+    if (client->context_level == CHANNEL_CONTEXT)
+        client_print_thread_created(response[0], response[1], response[2],
+            response[3], response[4]);
+    if (client->context_level == THREAD_CONTEXT)
+        client_print_reply_created(response[0], response[1], response[2],
+            response[3]);
 }
