@@ -14,8 +14,12 @@
 #include <unistd.h>
 #include <string.h>
 #include <stdlib.h>
+#include <sys/socket.h>
+#include <sys/select.h>
+#include <stdbool.h>
 
 typedef struct s_client {
+    bool is_logged;
     int sockfd;
     struct sockaddr_in server_addr;
     char *buffer;
@@ -28,7 +32,7 @@ typedef struct s_command_handler {
     void (*handler)(client_t *);
 } command_handler_t;
 
-int initialize_client(client_t *client, char *ip, int port);
+client_t *initialize_client(char *ip, int port);
 int setup_connection(void);
 void main_loop(client_t *client);
 void cleanup_client(client_t *client);

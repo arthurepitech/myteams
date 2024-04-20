@@ -18,10 +18,9 @@ command_handler_t command_table[] = {
 
 void command_handler(client_t *client)
 {
-    char *command = strtok(client->buffer, "\n");
-
+    client->buffer = strtok(client->buffer, "\n");
     for (int i = 0; command_table[i].command != NULL; i++) {
-        if (strncmp(command, command_table[i].command
+        if (strncmp(client->buffer, command_table[i].command
             , strlen(command_table[i].command)) == 0) {
             command_table[i].handler(client);
             return;

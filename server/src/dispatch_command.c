@@ -44,6 +44,7 @@ void command_done(server_t *server, user_t *user, char **args)
         }
         current_user = current_user->next;
     }
+    dprintf(user->socket, "\n");
     free_args(args);
 }
 
@@ -52,7 +53,7 @@ int compare_command(char **args, char *input, char *command)
     if (args[0] == NULL)
         return -1;
     if (args[1] == NULL) {
-        if (strncmp(args[0], command, strlen(args[0]) - 1) == 0)
+        if (strncmp(args[0], command, strlen(command)) == 0)
             return 0;
         return -1;
     }
@@ -63,7 +64,8 @@ int compare_command(char **args, char *input, char *command)
 
 int dispatch_command(server_t *server, user_t *user, char *input)
 {
-    char **args = split_input(input);
+    char *to_parse = strtok(input, "\n");
+    char **args = split_input(to_parse);
     int result = 0;
 
     for (int i = 0; command_table[i].command != NULL; i++) {
