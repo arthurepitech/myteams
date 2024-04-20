@@ -20,6 +20,18 @@ SRCS 	= 	src/main.c						\
 			src/receive_from_server.c		\
 			src/handler/handle_login.c		\
 			src/handler/handle_logout.c		\
+			src/handler/handle_users.c		\
+			src/handler/handle_user.c		\
+			src/handler/handle_send.c		\
+			src/handler/handle_messages.c	\
+			src/handler/handle_subscribe.c	\
+			src/handler/handle_subscribed.c	\
+			src/handler/handle_unsubscribe.c\
+			src/handler/handle_use.c		\
+			src/handler/handle_create.c		\
+			src/handler/handle_list.c		\
+			src/handler/handle_info.c		\
+			src/handler/handle_help.c		\
 
 OBJS    =   $(SRCS:.c=.o)
 

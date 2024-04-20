@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2024
 ** myteams
 ** File description:
-** handle_login
+** handle_users
 */
 
 #include "../../include/client_info.h"
