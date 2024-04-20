@@ -1,13 +1,14 @@
 # Compiler and Compiler Flags
 CC = gcc
-CFLAGS = -Wall -g -I./include
+CFLAGS = -I./include -W -Wall -Wextra -I../libs/myteams -luuid
+LDFLAGS = -L../libs/myteams -lmyteams -Wl,-rpath,$(PWD)/../libs/myteams
 
 # Directories
 SRC_DIR = .
 OBJ_DIR = obj
 
 # Executable Name
-EXEC_NAME = main
+EXEC_NAME = myteams_client
 
 # Source and Object Files
 SOURCES = $(wildcard $(SRC_DIR)/*.c)
@@ -23,7 +24,7 @@ $(EXEC_NAME): $(OBJECTS)
 # Compiling
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(OBJ_DIR)
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) $(LDFLAGS) -c $< -o $@
 
 # Clean Up
 clean:
@@ -44,4 +45,4 @@ re: fclean all
 # Generate dependencies
 $(OBJ_DIR)/%.d: $(SRC_DIR)/%.c
 	@mkdir -p $(OBJ_DIR)
-	@$(CC) $(CFLAGS) -MM -MT $(@:.d=.o) $< > $@
+	@$(CC) $(CFLAGS) $(LDFLAGS) -MM -MT $(@:.d=.o) $< > $@

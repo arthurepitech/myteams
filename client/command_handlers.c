@@ -1,81 +1,130 @@
 #include "include/client_functions.h"
 
-void handle_create(int sockfd, char *buffer)
+void handle_create(int sockfd, char *buffer, fd_set read_fds)
 {
     char *type;
-    char *team_name;
-    char *team_description;
-    char *channel_name;
-    char *thread_title;
-    char *thread_body;
-    char *reply_body;
-    ThreadInfo info;
+    char **response;
 
     type = strtok(NULL, " ");
+    response = NULL;
     if (strcmp(type, "team") == 0) {
-        team_name = strtok(NULL, " ");
-        team_description = strtok(NULL, " ");
-        server_event_team_created(sockfd, "team_uuid", team_name, "user_uuid");
+        send_to_server(sockfd, buffer);
+        if (FD_ISSET(sockfd, &read_fds)) {
+            receive_from_server(sockfd, &response);
+            
+        }
+        client_event_team_created(response[0], response[1], response[2]);
     } else if (strcmp(type, "channel") == 0) {
-        channel_name = strtok(NULL, " ");
-        server_event_channel_created(sockfd, "team_uuid", "channel_uuid", channel_name);
+        send_to_server(sockfd, buffer);
+        if (FD_ISSET(sockfd, &read_fds)) {
+            receive_from_server(sockfd, &response);
+        }
+        client_event_channel_created(response[0], response[1], response[2]);
     } else if (strcmp(type, "thread") == 0) {
-        thread_title = strtok(NULL, " ");
-        thread_body = strtok(NULL, " ");
-        info = {
-            .channel_uuid = generate_uuid(),
-            .thread_uuid = generate_uuid(),
-            .user_uuid = generate_uuid(),
-            .thread_title = thread_title,
-            .thread_body = thread_body
-        };
-        server_event_thread_created(sockfd, &info);
+        send_to_server(sockfd, buffer);
+        if (FD_ISSET(sockfd, &read_fds)) {
+            receive_from_server(sockfd, &response);
+        }
+        time_t timeValue = (time_t)strtol(response[2], NULL, 10);
+        client_event_thread_created(response[0], response[1], timeValue, response[3], response[4]);
     } else if (strcmp(type, "reply") == 0) {
-        reply_body = strtok(NULL, " ");
-        server_event_reply_created(sockfd, "thread_uuid", "user_uuid", reply_body);
+        send_to_server(sockfd, buffer);
+        if (FD_ISSET(sockfd, &read_fds)) {
+            receive_from_server(sockfd, &response);
+        }
+        time_t timeValue = (time_t)strtol(response[2], NULL, 10);
+        client_print_reply_created(response[0], response[1], timeValue, response[3]);
     }
 }
 
-void handle_login(int sockfd, char *buffer)
+void handle_login(int sockfd, char *buffer, fd_set readfds)
 {
-    char *username;
+    char **response;
 
-    username = strtok(NULL, " ");
-    server_event_logged_in(sockfd, "user_uuid", username);
+    send_to_server(sockfd, buffer);
+    response = NULL;
+    if (FD_ISSET(sockfd, &readfds)) {
+        receive_from_server(sockfd, &response);
+    }
+    client_event_logged_in(response[0], response[1]);
 }
 
-void handle_logout(int sockfd, char *buffer) {
-    server_event_logged_out(sockfd, "user_uuid");
+void handle_logout(int sockfd, char *buffer, fd_set readfds)
+{
+    char **response;
+
+    send_to_server(sockfd, buffer);
+    response = NULL;
+    if (FD_ISSET(sockfd, &readfds)) {
+        receive_from_server(sockfd, &response);
+    }
+
+    client_event_logged_out(response[0], response[1]);
 }
 
-void handle_list(int sockfd, char *buffer)
+void handle_list(int sockfd, char *buffer, fd_set readfds)
 {
     char *type;
+    char **response;
 
     type = strtok(NULL, " ");
+    response = NULL;
     if (strcmp(type, "team") == 0) {
-        server_event_team_list(sockfd, "user_uuid");
+        send_to_server(sockfd, buffer);
+        if (FD_ISSET(sockfd, &readfds)) {
+            receive_from_server(sockfd, &response);
+        }
+        client_print_teams(response[0], response[1], response[2]);
     } else if (strcmp(type, "channel") == 0) {
-        server_event_channel_list(sockfd, "team_uuid");
-    } if (strcmp(type, "thread") == 0) {
-        server_event_thread_list(sockfd, "channel_uuid");
+        send_to_server(sockfd, buffer);
+        if (FD_ISSET(sockfd, &readfds)) {
+            receive_from_server(sockfd, &response);
+        }
+        client_team_print_channels(response[0], response[1], response[2]);
+    } else if (strcmp(type, "thread") == 0) {
+        send_to_server(sockfd, buffer);
+        if (FD_ISSET(sockfd, &readfds)) {
+            receive_from_server(sockfd, &response);
+        }
+        time_t timeValue = (time_t)strtol(response[2], NULL, 10);
+        client_channel_print_threads(response[0], response[1], timeValue, response[3], response[4]);
     } else if (strcmp(type, "reply") == 0) {
-        server_event_reply_list(sockfd, "thread_uuid");
+        send_to_server(sockfd, buffer);
+        if (FD_ISSET(sockfd, &readfds)) {
+            receive_from_server(sockfd, &response);
+        }
+        time_t timeValue = (time_t)strtol(response[2], NULL, 10);
+        client_thread_print_replies(response[0], response[1], timeValue, response[3]);
     }
 }
 
-void handle_info(int sockfd, char *buffer)
+void handle_info(int sockfd, char * buffer, fd_set readfds)
 {
     char *type;
+    char **response;
 
     type = strtok(NULL, " ");
+    response = NULL;
     if (strcmp(type, "team") == 0) {
-        server_event_team_info(sockfd, "team_uuid");
+        send_to_server(sockfd, buffer);
+        if (FD_ISSET(sockfd, &readfds)) {
+            receive_from_server(sockfd, &response);
+        }
+        client_print_team(response[0], response[1], response[2]);
     } else if (strcmp(type, "channel") == 0) {
-        server_event_channel_info(sockfd, "channel_uuid");
-    } if (strcmp(type, "thread") == 0) {
-        server_event_thread_info(sockfd, "thread_uuid");
-    } else if (strcmp(type, "reply") == 0) {
-        server_event_reply_info(sockfd, "reply_uuid");
+        send_to_server(sockfd, buffer);
+        if (FD_ISSET(sockfd, &readfds)) {
+            receive_from_server(sockfd, &response);
+        }
+        client_print_channel(response[0], response[1], response[2]);
+    } else if (strcmp(type, "thread") == 0) {
+        send_to_server(sockfd, buffer);
+        if (FD_ISSET(sockfd, &readfds)) {
+            receive_from_server(sockfd, &response);
+        }
+        time_t timeValue = (time_t)strtol(response[2], NULL, 10);
+        client_print_thread(response[0], response[1], timeValue, response[3], response[4]);
+    } else {
+        
     }
 }

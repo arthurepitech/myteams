@@ -10,14 +10,14 @@ Command commands[] = {
     {NULL, NULL}  // Sentinel to mark the end of the array
 };
 
-void handle_command(int sockfd, char *buffer)
+void handle_command(int sockfd, char *buffer, fd_set read_fds)
 {
     char *command = strtok(buffer, " ");
     for (int i = 0; commands[i].command != NULL; i++) {
         if (strcmp(command, commands[i].command) == 0) {
-            commands[i].handler(sockfd, buffer);
+            commands[i].handler(sockfd, buffer, read_fds);
             return;
         }
     }
-    handle_other_commands(sockfd, buffer, command);
+    handle_other_commands(sockfd, buffer, command, read_fds);
 }

@@ -4,7 +4,6 @@ int main(int ac, char **av)
 {
     int port;
     int sockfd;
-    int server_fd;
     struct sockaddr_in server_addr;
     char *buffer;
     size_t buffer_size = 1024;
@@ -24,7 +23,7 @@ int main(int ac, char **av)
         fprintf(stderr, "Please provide a valid port number.\n");
         return 84;
     }
-    sockfd = setup_connection(port);
+    sockfd = setup_connection();
     connect(sockfd, (struct sockaddr *)&server_addr, sizeof(server_addr));
     if (sockfd < 0)
         return 84;
@@ -46,14 +45,9 @@ int main(int ac, char **av)
             perror("Select failed");
             break;
         }
-
         if (FD_ISSET(STDIN_FILENO, &read_fds)) {
             if (getline(&buffer, &buffer_size, stdin) == -1) break;
-            handle_command(sockfd, buffer);
-        }
-
-        if (FD_ISSET(sockfd, &read_fds)) {
-            receive_from_server(sockfd);
+            handle_command(sockfd, buffer, read_fds);
         }
     }
     free(buffer);

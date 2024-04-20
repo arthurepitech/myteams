@@ -8,39 +8,38 @@ void send_to_server(int sockfd, const char *message)
     }
 }
 
-void handle_other_commands(int sockfd, char *buffer, char *command)
+void handle_other_commands(int sockfd, char *buffer, char *command, fd_set read_fds)
 {
-    char *message;
-    char *username;
+    char **response;
 
+    response = NULL;
     if (strcmp(command, "/users") == 0) {
-        server_event_user_list(sockfd);
+        send_to_server(sockfd, buffer);
+        if (FD_ISSET(sockfd, &read_fds)) {
+            receive_from_server(sockfd, &response);
+        }
+        client_print_users(response[0], response[1], atoi(response[2]));
     } else if (strcmp(command, "/messages") == 0) {
-        server_event_message_list(sockfd);
+        send_to_server(sockfd, buffer);
+        if (FD_ISSET(sockfd, &read_fds)) {
+            receive_from_server(sockfd, &response);
+        }
+        time_t timeValue = (time_t)strtol(response[1], NULL, 10);
+        client_private_message_print_messages(response[0], timeValue, response[2]);
     } else if (strcmp(command, "/send") == 0) {
-        message = strtok(NULL, " ");
-        server_event_message_sent(sockfd, "user_uuid", message);
+        send_to_server(sockfd, buffer);
+        if (FD_ISSET(sockfd, &read_fds)) {
+            receive_from_server(sockfd, &response);
+        }
+        client_event_private_message_received(response[0], response[1]);
     } else if (strcmp(command, "/user") == 0) {
-        username = strtok(NULL, " ");
-        server_event_user_info(sockfd, username);
-    } else if (strcmp(command, "/help") == 0) {
-        server_event_help(sockfd);
+        send_to_server(sockfd, buffer);
+        if (FD_ISSET(sockfd, &read_fds)) {
+            receive_from_server(sockfd, &response);
+        }
+        client_print_user(response[0], response[1], atoi(response[2]));
     } else {
         printf("Unknown command\n");
     }
 }
 
-void format_thread_creation_message(char* buffer, size_t buffer_size, const ThreadInfo* info)
-{
-    snprintf(buffer, buffer_size, "Thread Created: Channel UUID=%s, Thread UUID=%s, User=%s, Title=%s, Body=%s",
-             info->channel_uuid, info->thread_uuid, info->user_uuid, info->thread_title, info->thread_body);
-}
-
-char *generate_uuid()
-{
-    char uuid_str[37];
-    uuid_t binuuid;
-    uuid_generate_random(binuuid);
-    uuid_unparse_lower(binuuid, uuid_str);
-    return uuid_str;
-}
