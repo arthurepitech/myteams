@@ -9,5 +9,13 @@
 
 void handle_user(client_t *client)
 {
-    return;
+    char **response = NULL;
+
+    send_to_server(client->sockfd, client->buffer);
+    response = receive_from_server(client->sockfd);
+    if (response == NULL)
+        return;
+    if (response[0] == "NO_USER")
+        client_error_unknown_user(response[1]);
+    client_print_user(response[0], response[1], response[2]);
 }
