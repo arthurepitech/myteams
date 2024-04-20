@@ -18,7 +18,7 @@ int get_num_elements(char *array)
     return num_elements + 1;
 }
 
-void receive_from_server(int sockfd, char ***response)
+char **receive_from_server(int sockfd)
 {
     char buffer[1024];
     int bytes_received;
@@ -26,22 +26,24 @@ void receive_from_server(int sockfd, char ***response)
     bytes_received = recv(sockfd, buffer, sizeof(buffer) - 1, 0);
     if (bytes_received < 0) {
         perror("Failed to receive data from server");
-        *response = NULL;
-        return;
+        return NULL;
     } else if (bytes_received == 0) {
         printf("Server has closed the connection\n");
-        *response = NULL;
-        return;
+        return NULL;
     } else {
-        buffer[bytes_received] = '\0';  // Null-terminate the string
+        buffer[bytes_received] = '\0'; // Null-terminate the string
         int num_elements = get_num_elements(buffer);
-        char **temp_response = malloc(num_elements * sizeof(char *));
+        char **response = malloc(num_elements * sizeof(char *));
+        if (response == NULL) {
+            fprintf(stderr, "Memory allocation failed\n");
+            return NULL;
+        }
         char *token = strtok(buffer, ":");
         for (int i = 0; i < num_elements; i++) {
-            temp_response[i] = strdup(token);
+            response[i] = strdup(token);
             token = strtok(NULL, ":");
         }
-        *response = temp_response;
+        return response;
     }
 }
 

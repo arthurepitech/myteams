@@ -18,7 +18,7 @@ int handle_messages(server_t *server, user_t *user, char **args)
     }
     while (get_messages != NULL) {
         if (strncmp(get_messages->uuid, args[1], 37) == 0)
-            dprintf(user->socket, "%s:%s:%s\n", get_messages->user_uuid,
+            dprintf(user->socket, "%s:%ld:%s\n", get_messages->user_uuid,
                 get_messages->timestamp, get_messages->body);
         get_messages = get_messages->next;
     }

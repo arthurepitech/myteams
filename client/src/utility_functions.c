@@ -23,26 +23,26 @@ void handle_other_commands(int sockfd, char *buffer, char *command, fd_set read_
     if (strcmp(command, "/users") == 0) {
         send_to_server(sockfd, buffer);
         if (FD_ISSET(sockfd, &read_fds)) {
-            receive_from_server(sockfd, &response);
+            response = receive_from_server(sockfd);
         }
         client_print_users(response[0], response[1], atoi(response[2]));
     } else if (strcmp(command, "/messages") == 0) {
         send_to_server(sockfd, buffer);
         if (FD_ISSET(sockfd, &read_fds)) {
-            receive_from_server(sockfd, &response);
+            response = receive_from_server(sockfd);
         }
         time_t timeValue = (time_t)strtol(response[1], NULL, 10);
         client_private_message_print_messages(response[0], timeValue, response[2]);
     } else if (strcmp(command, "/send") == 0) {
         send_to_server(sockfd, buffer);
         if (FD_ISSET(sockfd, &read_fds)) {
-            receive_from_server(sockfd, &response);
+            response = receive_from_server(sockfd);
         }
         client_event_private_message_received(response[0], response[1]);
     } else if (strcmp(command, "/user") == 0) {
         send_to_server(sockfd, buffer);
         if (FD_ISSET(sockfd, &read_fds)) {
-            receive_from_server(sockfd, &response);
+            response = receive_from_server(sockfd);
         }
         client_print_user(response[0], response[1], atoi(response[2]));
     } else {

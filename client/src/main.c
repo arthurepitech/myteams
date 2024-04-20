@@ -42,8 +42,10 @@ int main(int ac, char **av)
     }
     fd_set read_fds;
     int max_fd = sockfd + 1;
-
-    while (true) {
+    FD_ZERO(&read_fds);
+    FD_SET(STDIN_FILENO, &read_fds);
+    FD_SET(sockfd, &read_fds);
+    while (sockfd > 0) {
         FD_ZERO(&read_fds);
         FD_SET(STDIN_FILENO, &read_fds);  // Standard input for user commands
         FD_SET(sockfd, &read_fds);        // Socket file descriptor for server messages
@@ -53,7 +55,8 @@ int main(int ac, char **av)
             break;
         }
         if (FD_ISSET(STDIN_FILENO, &read_fds)) {
-            if (getline(&buffer, &buffer_size, stdin) == -1) break;
+            if (getline(&buffer, &buffer_size, stdin) == -1)
+                break;
             handle_command(sockfd, buffer, read_fds);
         }
     }

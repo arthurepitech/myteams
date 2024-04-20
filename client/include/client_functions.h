@@ -17,12 +17,11 @@
 
 #define BUFFER_SIZE 1024
 
-typedef void (*CommandHandler)(int sockfd, char *buffer, fd_set readfds);
 
-typedef struct {
+typedef struct s_command_handler{
     char *command;
-    CommandHandler handler;
-} Command;
+    void (*handler)(int, char *, fd_set);
+} command_handler_t;
 
 typedef struct {
     const char* channel_uuid;
@@ -32,8 +31,6 @@ typedef struct {
     const char* thread_body;
 } ThreadInfo;
 
-extern Command commands[];
-
 // Function Declarations
 void handle_create(int sockfd, char * buffer, fd_set readfds);
 void handle_login(int sockfd, char * buffer, fd_set readfds);
@@ -42,7 +39,7 @@ void handle_list(int sockfd, char * buffer, fd_set readfds);
 void handle_info(int sockfd, char * buffer, fd_set readfds);
 void handle_other_commands(int sockfd, char * buffer, char *command, fd_set readfds);
 void send_to_server(int sockfd, const char *message);
-void receive_from_server(int sockfd, char ***response);
+char **receive_from_server(int sockfd);
 int setup_connection();
 void handle_command(int sockfd, char *buffer, fd_set read_fds);
 
