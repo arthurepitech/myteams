@@ -11,11 +11,11 @@ void handle_list(client_t *client)
 {
     char **response = NULL;
 
-    send_to_server(client->sockfd, client->buffer);
+    send_formatted_output(client->sockfd, client->buffer);
     response = receive_from_server(client->sockfd);
     if (client->context_level == NO_CONTEXT) {
         for (int i = 0, j = 1, k = 2; response[i] != NULL; i += 3, j += 3, k += 3)
-            client_print_user(response[i], response[j], response[k]);
+            client_print_user(response[i], response[j], atoi(response[k]));
     }
     if (client->context_level == TEAM_CONTEXT) {
         for (int i = 0, j = 1, k = 2; response[i] != NULL; i += 3, j += 3, k += 3)

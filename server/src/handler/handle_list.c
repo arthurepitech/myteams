@@ -7,7 +7,7 @@
 
 #include "../../include/server_config.h"
 
-void list_replies(server_t *server, user_t *user)
+void list_replies(user_t *user)
 {
     thread_t *current = user->current_team->channels->threads;
     char output[1000] = {0};
@@ -27,7 +27,7 @@ void list_replies(server_t *server, user_t *user)
     send_formatted_output(user->socket, output);
 }
 
-void list_threads(server_t *server, user_t *user)
+void list_threads(user_t *user)
 {
     thread_t *current = user->current_team->channels->threads;
     char output[1000] = {0};
@@ -47,7 +47,7 @@ void list_threads(server_t *server, user_t *user)
     send_formatted_output(user->socket, output);
 }
 
-void list_channels(server_t *server, user_t *user)
+void list_channels(user_t *user)
 {
     channel_t *current = user->current_team->channels;
     char output[1000] = {0};
@@ -85,20 +85,22 @@ void list_teams(server_t *server, user_t *user)
 
 int handle_list(server_t *server, user_t *user, char **args)
 {
+    (void)args;
+    printf("list\n");
     if (user->context_level == NO_CONTEXT) {
         list_teams(server, user);
         return 1;
     }
     if (user->context_level == TEAM_CONTEXT) {
-        list_channels(server, user);
+        list_channels(user);
         return 1;
     }
     if (user->context_level == CHANNEL_CONTEXT) {
-        list_threads(server, user);
+        list_threads(user);
         return 1;
     }
     if (user->context_level == THREAD_CONTEXT) {
-        list_replies(server, user);
+        list_replies(user);
         return 1;
     }
     return -1;

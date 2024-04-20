@@ -14,7 +14,7 @@ void send_to_server(int sockfd, const char *message)
     int j = 0;
     int in_space = 1;
 
-    for (int i = 0; i < length; i++) {
+    for (size_t i = 0; i < length; i++) {
         if (message[i] != ' ') {
             new_message[j++] = message[i];
             in_space = 0;

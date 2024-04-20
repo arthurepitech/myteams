@@ -17,7 +17,7 @@ void handle_users(client_t *client)
         client_error_unauthorized();
         return;
     }
-    send_to_server(client->sockfd, client->buffer);
+    send_formatted_output(client->sockfd, client->buffer);
     response = receive_from_server(client->sockfd);
     for (int i = 0; response[i] != NULL; i++) {
         if (i % 3 == 0 && response[i + 1] != NULL && response[i + 2] != NULL) {

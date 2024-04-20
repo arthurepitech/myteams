@@ -11,7 +11,7 @@ void handle_use(client_t *client)
 {
     char **response = NULL;
 
-    send_to_server(client->sockfd, client->buffer);
+    send_formatted_output(client->sockfd, client->buffer);
     response = receive_from_server(client->sockfd);
     if (response[0] == NULL) {
         client_error_unauthorized();

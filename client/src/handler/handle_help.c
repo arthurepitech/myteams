@@ -29,13 +29,9 @@ char *get_help_text(void)
 
 void handle_help(client_t *client)
 {
-    char **response = NULL;
-
     if (client->is_logged == false) {
         client_error_unauthorized();
         return;
     }
-    send_to_server(client->sockfd, client->buffer);
-    response = receive_from_server(client->sockfd);
     send_formatted_output(client->sockfd, get_help_text());
 }

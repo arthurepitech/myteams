@@ -7,7 +7,7 @@
 
 #include "../../include/server_config.h"
 
-int short_use(server_t *server, user_t *user, char **args)
+int short_use(user_t *user, char **args)
 {
     channel_t *channel = user->current_team->channels;
     thread_t *thread = user->current_team->channels->threads;
@@ -58,5 +58,5 @@ int handle_use(server_t *server, user_t *user, char **args)
             return -1;
         }
     }
-    return short_use(server, user, args);
+    return short_use(user, args);
 }

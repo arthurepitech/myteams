@@ -10,9 +10,9 @@
 void handle_client_activity(server_t *server, user_t *user)
 {
     char *buffer = malloc(sizeof(char) * BUFFER_SIZE);
-    int valread;
+    int valread = 0;
 
-    if (user->socket <= 0)
+    if (user->socket <= 0 || user->is_connected == false)
         return;
     valread = read(user->socket, buffer, BUFFER_SIZE);
     if (valread == 0) {

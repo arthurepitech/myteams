@@ -11,7 +11,7 @@ void handle_create(client_t *client)
 {
     char **response = NULL;
 
-    send_to_server(client->sockfd, client->buffer);
+    send_formatted_output(client->sockfd, client->buffer);
     response = receive_from_server(client->sockfd);
     if (client->context_level == NO_CONTEXT)
         client_event_team_created(response[0], response[1], response[2]);

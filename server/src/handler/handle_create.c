@@ -10,7 +10,6 @@
 void create_reply(server_t *server, user_t *user, char **args)
 {
     message_t *new_reply = malloc(sizeof(message_t));
-    message_t *current_reply = CUR_REP;
     char output[256];
 
     new_reply->uuid = generate_uuid_string();
@@ -18,13 +17,8 @@ void create_reply(server_t *server, user_t *user, char **args)
     new_reply->body = strdup(args[1]);
     new_reply->timestamp = time(NULL);
     new_reply->next = NULL;
-    if (current_reply == NULL) {
-        CUR_TH->replies = new_reply;
-    } else {
-        while (current_reply->next != NULL)
-            current_reply = current_reply->next;
-        current_reply->next = new_reply;
-    }
+    CUR_TH->replies = new_reply;
+    update_use_team(server, user);
     server_event_reply_created(CUR_TH->uuid, user->uuid, new_reply->body);
     sprintf(output, "%s;%s;%s;%s\n", CUR_TE->uuid, CUR_TH->uuid
         , user->uuid, new_reply->body);
@@ -41,7 +35,7 @@ void create_thread(server_t *server, user_t *user, char **args)
     new_thread->body = strdup(args[2]);
     new_thread->replies = NULL;
     new_thread->timestamp = time(NULL);
-    new_thread->next = CUR_TE->channels->threads;
+    new_thread->next = NULL;
     CUR_TE->channels->threads = new_thread;
     update_use_team(server, user);
     server_event_thread_created(CUR_CH->uuid, new_thread->uuid
@@ -61,8 +55,7 @@ void create_channel(server_t *server, user_t *user, char **args)
     new_channel->name = strdup(args[1]);
     new_channel->description = strdup(args[2]);
     new_channel->threads = NULL;
-    new_channel->next = CUR_TE->channels;
-
+    new_channel->next = NULL;
     CUR_TE->channels = new_channel;
     update_use_team(server, user);
     server_event_channel_created(CUR_TE->uuid
@@ -92,6 +85,7 @@ void create_team(server_t *server, user_t *user, char **args)
 
 int handle_create(server_t *server, user_t *user, char **args)
 {
+    (void)server;
     if (args[1] == NULL || args[2] == NULL)
         return 0;
     if (user->context_level == NO_CONTEXT) {

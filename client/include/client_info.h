@@ -65,3 +65,4 @@ void handle_user(client_t *client);
 void handle_help(client_t *client);
 
 time_t convert_string_to_time(const char *time_string);
+void send_formatted_output(int socket, char *output);

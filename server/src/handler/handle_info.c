@@ -56,6 +56,7 @@ void list_connected_users(server_t *server, user_t *user)
 
 int handle_info(server_t *server, user_t *user, char **args)
 {
+    (void)args;
     if (user->context_level == NO_CONTEXT) {
         list_connected_users(server, user);
         return 1;
