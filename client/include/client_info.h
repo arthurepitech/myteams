@@ -43,3 +43,16 @@ char **receive_from_server(int sockfd);
 
 void handle_login(client_t *client);
 void handle_logout(client_t *client);
+void handle_create(client_t *client);
+void handle_list(client_t *client);
+void handle_info(client_t *client);
+void handle_messages(client_t *client);
+void handle_send(client_t *client);
+void handle_subscribe(client_t *client);
+void handle_subscribed(client_t *client);
+void handle_unsubscribe(client_t *client);
+void handle_use(client_t *client);
+void handle_users(client_t *client);
+void handle_user(client_t *client);
+void handle_help(client_t *client);
+

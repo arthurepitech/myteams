@@ -10,9 +10,18 @@
 command_handler_t command_table[] = {
     {"/login", handle_login},
     {"/logout", handle_logout},
-    // {"/create", handle_create},
-    // {"/list", handle_list},
-    // {"/info", handle_info},
+    {"/create", handle_create},
+    {"/list", handle_list},
+    {"/info", handle_info},
+    {"/users", handle_users},
+    {"/user", handle_user},
+    {"/send", handle_send},
+    {"/messages", handle_messages},
+    {"/subscribe", handle_subscribe},
+    {"/subscribed", handle_subscribed},
+    {"/unsubscribe", handle_unsubscribe},
+    {"/use", handle_use},
+    {"/help", handle_help},
     {NULL, NULL}  // Sentinel to mark the end of the array
 };
 

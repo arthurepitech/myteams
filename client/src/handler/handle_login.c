@@ -20,4 +20,5 @@ void handle_login(client_t *client)
     send_to_server(client->sockfd, client->buffer);
     response = receive_from_server(client->sockfd);
     client_event_logged_in(response[0], response[1]);
+    client->is_logged = true;
 }
