@@ -7,12 +7,6 @@
 
 #include "../../include/client_info.h"
 
-void clear_buffer(char *buffer)
-{
-    for (int i = 0; i < 1024; i++)
-        buffer[i] = '\0';
-}
-
 void handle_login(client_t *client)
 {
     char **response = NULL;

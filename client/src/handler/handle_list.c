@@ -13,5 +13,7 @@ void handle_list(client_t *client)
 
     send_to_server(client->sockfd, client->buffer);
     response = receive_from_server(client->sockfd);
-        // commande correspondante
+    if (response == NULL)
+        return;
+        
 }

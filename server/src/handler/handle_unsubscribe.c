@@ -14,7 +14,7 @@ int handle_unsubscribe(server_t *server, user_t *user, char **args)
     if (team) {
         unsubscribe_user_from_team(server, user, team->uuid);
     } else {
-        dprintf(user->socket, "error_unknown_team:%s\n", args[1]);
+        dprintf(user->socket, "error_unknown_team:%s:", args[1]);
         return -1;
     }
     return 0;

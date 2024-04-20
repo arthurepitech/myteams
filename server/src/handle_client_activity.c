@@ -17,7 +17,6 @@ void handle_client_activity(server_t *server, user_t *user)
     valread = read(user->socket, buffer, BUFFER_SIZE);
     if (valread == 0) {
         server_event_user_logged_out(user->uuid);
-        close_user(user);
     } else if (valread > 0) {
         dispatch_command(server, user, buffer);
     } else {

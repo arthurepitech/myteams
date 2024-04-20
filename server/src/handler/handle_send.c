@@ -15,7 +15,7 @@ int handle_send(server_t *server, user_t *user, char **args)
     if (user_to_send && message) {
         send_private_message(user, user_to_send, message);
     } else {
-        dprintf(user->socket, "error_unknown_user\n");
+        dprintf(user->socket, "error_unknown_user:");
         return -1;
     }
     return 0;

@@ -15,7 +15,7 @@ message_t *send_private_message(user_t *sender, user_t *receiver
     if (!sender || !new_message || !body)
         return NULL;
     if (!receiver) {
-        printf("error_unknown_user\n");
+        printf("error_unknown_user:");
         return NULL;
     }
     new_message->uuid = generate_uuid_string();
@@ -25,6 +25,6 @@ message_t *send_private_message(user_t *sender, user_t *receiver
     new_message->timestamp = time(NULL);
     receiver->private_message = new_message;
     server_event_private_message_sended(sender->uuid, receiver->uuid, body);
-    dprintf(receiver->socket, "%s:%s\n", receiver->uuid, body);
+    dprintf(receiver->socket, "%s:%s:", receiver->uuid, body);
     return new_message;
 }

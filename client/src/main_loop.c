@@ -7,6 +7,12 @@
 
 #include "../include/client_info.h"
 
+void end_client(client_t *client)
+{
+    close(client->sockfd);
+    free(client->buffer);
+    exit(0);
+}
 
 void main_loop(client_t *client)
 {
@@ -29,4 +35,5 @@ void main_loop(client_t *client)
             command_handler(client);
         }
     }
+    end_client(client);
 }

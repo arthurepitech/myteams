@@ -44,7 +44,6 @@ void command_done(server_t *server, user_t *user, char **args)
         }
         current_user = current_user->next;
     }
-    dprintf(user->socket, "\n");
     free_args(args);
 }
 
@@ -71,7 +70,7 @@ int dispatch_command(server_t *server, user_t *user, char *input)
     for (int i = 0; command_table[i].command != NULL; i++) {
         if (compare_command(args, input, command_table[i].command) == 0
             && user->is_logged_in == false && i > 2) {
-            write(user->socket, "error_unauthorized\n", 19);
+            write(user->socket, "error_unauthorized:", 19);
             command_done(server, user, args);
             return result;
         }

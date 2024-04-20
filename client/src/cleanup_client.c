@@ -13,4 +13,5 @@ void cleanup_client(client_t *client)
         free(client->buffer);
     if (client->sockfd > 0)
         close(client->sockfd);
+    free(client);
 }

@@ -13,9 +13,9 @@ int handle_users(server_t *server, user_t *user, char **args)
 
     while (current != NULL) {
         if (current->is_logged_in == 1)
-            dprintf(user->socket, "%s:%s:1\n", current->uuid, current->name);
+            dprintf(user->socket, "%s:%s:1:", current->uuid, current->name);
         else
-            dprintf(user->socket, "%s:%s:0\n", current->uuid, current->name);
+            dprintf(user->socket, "%s:%s:0:", current->uuid, current->name);
         current = current->next;
     }
     return 0;

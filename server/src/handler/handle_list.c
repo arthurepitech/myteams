@@ -21,10 +21,10 @@ void list_replies(server_t *server, user_t *user)
         strcat(output, ":");
         strcat(output, current->body);
         if (current->next != NULL)
-            strcat(output, "\n");
+            strcat(output, ":");
         current = current->next;
     }
-    dprintf(user->socket, "%s\n", output);
+    dprintf(user->socket, "%s:", output);
     free(output);
 }
 
@@ -42,10 +42,10 @@ void list_threads(server_t *server, user_t *user)
         strcat(output, ":");
         strcat(output, current->body);
         if (current->next != NULL)
-            strcat(output, "\n");
+            strcat(output, ":");
         current = current->next;
     }
-    dprintf(user->socket, "%s\n", output);
+    dprintf(user->socket, "%s:", output);
     free(output);
 }
 
@@ -61,10 +61,10 @@ void list_channels(server_t *server, user_t *user)
         strcat(output, ":");
         strcat(output, current->description);
         if (current->next != NULL)
-            strcat(output, "\n");
+            strcat(output, ":");
         current = current->next;
     }
-    dprintf(user->socket, "%s\n", output);
+    dprintf(user->socket, "%s:", output);
     free(output);
 }
 
@@ -80,10 +80,10 @@ void list_teams(server_t *server, user_t *user)
         strcat(output, ":");
         strcat(output, current->uuid);
         if (current->next != NULL)
-            strcat(output, "\n");
+            strcat(output, ":");
         current = current->next;
     }
-    dprintf(user->socket, "%s\n", output);
+    dprintf(user->socket, "%s:", output);
     free(output);
 }
 

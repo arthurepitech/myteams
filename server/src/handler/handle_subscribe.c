@@ -14,7 +14,7 @@ int handle_subscribe(server_t *server, user_t *user, char **args)
     if (team) {
         subscribe_user_to_team(server, user, args[1]);
     } else {
-        dprintf(user->socket, "error_unknown_team:%s\n", args[1]);
+        dprintf(user->socket, "error_unknown_team:%s:", args[1]);
         return -1;
     }
     return 0;
