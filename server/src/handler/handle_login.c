@@ -21,5 +21,6 @@ int handle_login(server_t *server, user_t *user, char **args)
     user->name = strdup(args[1]);
     user->is_logged_in = true;
     server_event_user_logged_in(user->uuid);
+    dprintf(user->socket, "%s:%s", user->uuid, user->name);
     return 0;
 }

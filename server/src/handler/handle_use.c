@@ -9,23 +9,24 @@
 
 int short_use(server_t *server, user_t *user, char **args)
 {
-    channel_t *channel;
-    thread_t *thread;
+    channel_t *channel = user->current_team->channels;
+    thread_t *thread = user->current_team->channels->threads;
 
-    channel = find_channel_by_uuid(server, args[1]);
-    if (channel) {
-        user->context_level = CHANNEL_CONTEXT;
-        user->current_channel = channel;
-        user->current_thread = NULL;
-        return 1;
+    while (channel != NULL) {
+        if (strncmp(channel->uuid, args[1], strlen(channel->uuid)) == 0) {
+            user->context_level = CHANNEL_CONTEXT;
+            return 1;
+        }
+        channel = channel->next;
     }
-    thread = find_thread_by_uuid(server, args[1]);
-    if (thread) {
-        user->context_level = THREAD_CONTEXT;
-        user->current_thread = thread;
-        return 1;
+
+    while (thread != NULL) {
+        if (strncmp(thread->uuid, args[1], strlen(thread->uuid)) == 0) {
+            user->context_level = THREAD_CONTEXT;
+            return 1;
+        }
+        thread = thread->next;
     }
-    write(user->socket, "Invalid UUID\n", 13);
     user->context_level = NO_CONTEXT;
     return 0;
 }
@@ -34,13 +35,15 @@ int handle_use(server_t *server, user_t *user, char **args)
 {
     team_t *team;
 
+    if (args[1] == NULL) {
+        write(user->socket, "Usage: /use [UUID]", 13);
+        return -1;
+    }
     team = find_team_by_uuid(server, args[1]);
     if (team) {
-        if (is_user_subscribed_to_team(user, args[1])) {
+        if (is_user_subscribed_to_team(server, user, args[1])) {
             user->context_level = TEAM_CONTEXT;
             user->current_team = team;
-            user->current_channel = NULL;
-            user->current_thread = NULL;
             return 1;
         } else {
             write(user->socket, "You are not subscribed to this team\n", 36);

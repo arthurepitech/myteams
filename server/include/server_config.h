@@ -85,14 +85,11 @@ typedef struct s_user {
     const char *name;
     bool is_logged_in;
     bool is_connected;
-    team_t *subscribed_teams;
     message_t *private_message;
     struct s_user *next;
     // Context tracking
     context_level_t context_level;
     team_t *current_team;
-    channel_t *current_channel;
-    thread_t *current_thread;
 } user_t;
 
 typedef struct s_server {
@@ -120,10 +117,12 @@ void accept_new_client(server_t *server);
 /// call server_event_user_logged_in
 void handle_client_activity(server_t *server, user_t *user);
 char **split_input(char *input);
+int get_nb_words(char *input);
+char **my_str_to_word_array(char *input);
 int dispatch_command(server_t *server, user_t *user, char *input);
 
 char *generate_uuid_string(void);
-
+void update_use_team(server_t *server, user_t *user);
 void remove_user_from_list(server_t *server, user_t *user);
 // SUBSCRIPTION MANAGEMENT
 int subscribe_user_to_team(server_t *server
@@ -132,7 +131,8 @@ int subscribe_user_to_team(server_t *server
 int unsubscribe_user_from_team(server_t *server
     , user_t *user, const char *team_uuid);
 /// call server_event_user_unsubscribed
-int is_user_subscribed_to_team(user_t *user, const char *team_uuid);
+int is_user_subscribed_to_team(server_t *server, user_t *user
+    , const char *team_uuid);
 
 message_t *send_private_message(user_t *sender, user_t *receiver
     , const char *body);
@@ -141,11 +141,10 @@ message_t *send_private_message(user_t *sender, user_t *receiver
 
 // Function prototypes for creating entities
 void create_team(server_t *server, user_t *user, char **args);
-void create_channel(team_t *team, const char *channel_name
-    , const char *channel_description);
-void create_thread(user_t *user, const char *thread_title
-    , const char *thread_body);
-void create_reply(user_t *user, const char *reply_body);
+void create_channel(server_t *server, user_t *user, char **args);
+
+void create_thread(server_t *server, user_t *user, char **args);
+void create_reply(server_t *server, user_t *user, char **args);
 
 
 // Function prototypes for finding entities
@@ -154,6 +153,7 @@ channel_t *find_channel_by_uuid(server_t *server, const char *channel_uuid);
 thread_t *find_thread_by_uuid(server_t *server, const char *thread_uuid);
 message_t *find_message_by_uuid(server_t *server, const char *message_uuid);
 user_t *find_user_by_uuid(server_t *server, const char *user_uuid);
+channel_t *find_channel_in_team_by_uuid(team_t *team, const char *channel_uuid);
 
 // Command handlers
 int handle_help(server_t *server, user_t *user, char **args);

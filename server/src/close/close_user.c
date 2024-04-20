@@ -12,8 +12,6 @@ void close_user(user_t *user)
 {
     if (user->private_message)
         close_messages(user->private_message);
-    if (user->subscribed_teams)
-        close_teams(user->subscribed_teams);
     close(user->socket);
     memset(user, 0, sizeof(user_t));
     free(user);

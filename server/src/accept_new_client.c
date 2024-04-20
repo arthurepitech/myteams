@@ -24,10 +24,7 @@ static user_t *create_new_user(int new_socket)
     new_user->next = NULL;
     new_user->private_message = NULL;
     new_user->context_level = NO_CONTEXT;
-    new_user->current_channel = NULL;
-    new_user->current_thread = NULL;
     new_user->current_team = NULL;
-    new_user->subscribed_teams = NULL;
     return new_user;
 }
 

@@ -20,7 +20,9 @@ SRCS    =   src/main.c                          \
             src/close/close_server.c            \
             src/close/close_user.c              \
             src/generate_uuid.c                 \
+            src/my_str_to_word_array.c          \
             src/split_input.c                   \
+            src/user/update_use_team.c          \
             src/user/user_private_message.c     \
             src/user/remove_user_from_list.c    \
             src/user/subscription_managment.c   \

@@ -7,74 +7,84 @@
 
 #include "../../include/server_config.h"
 
-void create_reply(user_t *user, const char *reply_body)
+void create_reply(server_t *server, user_t *user, char **args)
 {
     message_t *new_reply = malloc(sizeof(message_t));
-    message_t *current_reply = user->current_thread->replies;
+    message_t *current_reply = user->current_team->channels->threads->replies;
 
     new_reply->uuid = generate_uuid_string();
     new_reply->user_uuid = user->uuid;
-    new_reply->body = strdup(reply_body);
+    new_reply->body = strdup(args[1]);
+    // rajouter args[2] si non null
     new_reply->next = NULL;
     if (current_reply == NULL) {
-        user->current_thread->replies = new_reply;
+        user->current_team->channels->threads->replies = new_reply;
     } else {
         while (current_reply->next != NULL)
             current_reply = current_reply->next;
         current_reply->next = new_reply;
     }
-    server_event_reply_created(user->current_thread->uuid
-        , user->uuid, reply_body);
+    update_use_team(server, user);
+    server_event_reply_created(user->current_team->channels->threads->uuid
+        , user->uuid, new_reply->body);
+    dprintf(user->socket, "%s:%s:%s", user->current_team->channels->threads->uuid
+        , user->uuid, new_reply->body);
 }
 
-void create_thread(user_t *user, const char *thread_title,
-    const char *thread_body)
+void create_thread(server_t *server, user_t *user, char **args)
 {
     thread_t *new_thread = malloc(sizeof(thread_t));
-    thread_t *current_thread = user->current_channel->threads;
+    thread_t *current_thread = user->current_team->channels->threads;
 
     new_thread->uuid = generate_uuid_string();
-    new_thread->title = strdup(thread_title);
-    new_thread->body = strdup(thread_body);
-    new_thread->user_uuid = strdup(user->uuid);
+    new_thread->title = strdup(args[1]);
+    new_thread->body = strdup(args[2]);
     new_thread->replies = NULL;
     new_thread->next = NULL;
     if (current_thread == NULL) {
-        user->current_channel->threads = new_thread;
+        user->current_team->channels->threads = new_thread;
     } else {
         while (current_thread->next != NULL)
             current_thread = current_thread->next;
         current_thread->next = new_thread;
     }
-    server_event_thread_created(user->current_channel->uuid, new_thread->uuid,
-        user->uuid, thread_title, thread_body);
+    update_use_team(server, user);
+    server_event_thread_created(user->current_team->channels->uuid,
+        new_thread->uuid, user->uuid, new_thread->title, new_thread->body);
+    dprintf(user->socket, "%s:%s:%s:%s:%s", user->current_team->channels->uuid,
+        new_thread->uuid, user->uuid, new_thread->title, new_thread->body);
 }
 
-void create_channel(team_t *team, const char *channel_name,
-    const char *channel_description)
+void create_channel(server_t *server, user_t *user, char **args)
 {
     channel_t *new_channel = malloc(sizeof(channel_t));
-    channel_t *current_channel = team->channels;
+    channel_t *current_channel = user->current_team->channels;
+
 
     new_channel->uuid = generate_uuid_string();
-    new_channel->name = strdup(channel_name);
-    new_channel->description = strdup(channel_description);
+    new_channel->name = strdup(args[1]);
+    new_channel->description = strdup(args[2]);
     new_channel->threads = NULL;
     new_channel->next = NULL;
     if (current_channel == NULL) {
-        team->channels = new_channel;
+        user->current_team->channels = new_channel;
     } else {
         while (current_channel->next != NULL)
             current_channel = current_channel->next;
         current_channel->next = new_channel;
     }
-    server_event_channel_created(team->uuid, new_channel->uuid, channel_name);
+    update_use_team(server, user);
+    server_event_channel_created(user->current_team->uuid, new_channel->uuid,
+        new_channel->name);
+    dprintf(user->socket, "%s:%s:%s", new_channel->uuid, new_channel->name,
+        new_channel->description);
 }
 
 void create_team(server_t *server, user_t *user, char **args)
 {
     team_t *new_team = malloc(sizeof(team_t));
     team_t *current_team = server->teams;
+    int tmp = 0;
 
     new_team->uuid = generate_uuid_string();
     new_team->name = strdup(args[1]);
@@ -82,6 +92,7 @@ void create_team(server_t *server, user_t *user, char **args)
     new_team->members = NULL;
     new_team->channels = NULL;
     new_team->next = NULL;
+    user->current_team = new_team;
     if (current_team == NULL) {
         server->teams = new_team;
     } else {
@@ -90,24 +101,28 @@ void create_team(server_t *server, user_t *user, char **args)
         current_team->next = new_team;
     }
     server_event_team_created(new_team->uuid, args[1], user->uuid);
+    dprintf(user->socket, "%s:%s:%s", new_team->uuid, new_team->name,
+        new_team->description);
 }
 
 int handle_create(server_t *server, user_t *user, char **args)
 {
+    if (args[1] == NULL || args[2] == NULL)
+        return 0;
     if (user->context_level == NO_CONTEXT) {
         create_team(server, user, args);
         return 0;
     }
     if (user->context_level == TEAM_CONTEXT) {
-        create_channel(user->current_team, args[1], args[2]);
+        create_channel(server, user, args);
         return 1;
     }
     if (user->context_level == CHANNEL_CONTEXT) {
-        create_thread(user, args[1], args[2]);
+        create_thread(server, user, args);
         return 1;
     }
     if (user->context_level == THREAD_CONTEXT) {
-        create_reply(user, args[1]);
+        create_reply(server, user, args);
         return 1;
     }
     return 0;

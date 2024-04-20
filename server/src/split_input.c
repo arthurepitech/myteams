@@ -7,51 +7,56 @@
 
 #include "../include/server_config.h"
 
-void handle_memory_failure(void)
+char *copy_word(char *input)
 {
-    fprintf(stderr, "Allocation mémoire échouée\n");
-    exit(1);
+    char *word = malloc(sizeof(char) * strlen(input) + 1);
+    int i = 0;
+
+    for (i = 0; input[i] != ' ' && input[i] != '\0' && input[i] != '\n'; i++)
+        word[i] = input[i];
+    return word;
 }
 
-char *skip_whitespace(char *str)
+char **check_basic_cases(char **tab, int nb_words)
 {
-    while (*str && (*str == ' ' || *str == '\n'))
-        str++;
-    return str;
-}
+    char **final = malloc(sizeof(char *) * 4);
 
-char *get_next_word(char **input)
-{
-    char *start = *input;
-
-    while (**input && **input != ' ' && **input != '\n')
-        (*input)++;
-    if (**input) {
-        **input = '\0';
-        (*input)++;
-    } else if (start == *input) {
-        return NULL;
+    final[0] = NULL;
+    if (nb_words == 1) {
+        final[0] = copy_word(tab[0]);
+        final[1] = NULL;
     }
-    return start;
+    if (nb_words == 2) {
+        final[0] = copy_word(tab[0]);
+        final[1] = copy_word(tab[1]);
+        final[2] = NULL;
+    }
+    if (nb_words == 3) {
+        final[0] = copy_word(tab[0]);
+        final[1] = copy_word(tab[1]);
+        final[2] = copy_word(tab[2]);
+        final[3] = NULL;
+    }
+    return final;
 }
 
 char **split_input(char *input)
 {
-    char **args = malloc(3 * sizeof(char *));
+    int nb_words = get_nb_words(input);
+    char **tab = my_str_to_word_array(input);
+    char **final = check_basic_cases(tab, nb_words);
+    char *tmp = NULL;
 
-    if (!args)
-        handle_memory_failure();
-    input = skip_whitespace(input);
-    args[0] = get_next_word(&input);
-    input = skip_whitespace(input);
-    args[1] = get_next_word(&input);
-    input = skip_whitespace(input);
-    if (*input) {
-        args[2] = strdup(input);
-        if (!args[2])
-            handle_memory_failure();
-    } else {
-        args[2] = NULL;
+    if (final[0] != NULL)
+        return final;
+    final[0] = copy_word(tab[0]);
+    final[1] = copy_word(tab[1]);
+    final[2] = copy_word(tab[2]);
+    for (int i = 2; i < nb_words; i++) {
+        tmp = copy_word(tab[i]);
+        strcat(final[2], " ");
+        strcat(final[2], tmp);
     }
-    return args;
+    final[3] = NULL;
+    return final;
 }

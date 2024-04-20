@@ -28,10 +28,37 @@ command_entry_t command_table[] = {
 
 void free_args(char **args)
 {
-    if (!args)
-        return;
-    if (args[2] != NULL)
-        free(args[2]);
+    for (int i = 0; args[i] != NULL; i++)
+        free(args[i]);
+    free(args);
+}
+
+void command_done(server_t *server, user_t *user, char **args)
+{
+    user_t *current_user = server->users;
+
+    while (current_user != NULL) {
+        if (current_user->socket == user->socket) {
+            current_user->context_level = user->context_level;
+            return;
+        }
+        current_user = current_user->next;
+    }
+    free_args(args);
+}
+
+int compare_command(char **args, char *input, char *command)
+{
+    if (args[0] == NULL)
+        return -1;
+    if (args[1] == NULL) {
+        if (strncmp(args[0], command, strlen(args[0]) - 1) == 0)
+            return 0;
+        return -1;
+    }
+    if (strcmp(args[0], command) == 0)
+        return 0;
+    return -1;
 }
 
 int dispatch_command(server_t *server, user_t *user, char *input)
@@ -40,10 +67,16 @@ int dispatch_command(server_t *server, user_t *user, char *input)
     int result = 0;
 
     for (int i = 0; command_table[i].command != NULL; i++) {
-        if (strncmp(args[0], command_table[i].command
-            , strlen(args[0]) - 1) == 0) {
+        if (compare_command(args, input, command_table[i].command) == 0
+            && user->is_logged_in == false && i > 2) {
+            write(user->socket
+                , "You must be logged in to use this command\n", 42);
+            command_done(server, user, args);
+            return result;
+        }
+        if (compare_command(args, input, command_table[i].command) == 0) {
             result = command_table[i].handler(server, user, args);
-            free_args(args);
+            command_done(server, user, args);
             return result;
         }
     }

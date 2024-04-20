@@ -9,7 +9,7 @@
 
 void list_replies(server_t *server, user_t *user)
 {
-    message_t *current = user->current_thread->replies;
+    message_t *current = user->current_team->channels->threads->replies;
 
     while (current != NULL) {
         dprintf(user->socket, "Message: %s\n", current->body);
@@ -23,7 +23,7 @@ void list_replies(server_t *server, user_t *user)
 
 void list_threads(server_t *server, user_t *user)
 {
-    thread_t *current = user->current_channel->threads;
+    thread_t *current = user->current_team->channels->threads;
 
     while (current != NULL) {
         dprintf(user->socket, "Thread title: %s\n", current->title);
@@ -49,13 +49,23 @@ void list_channels(server_t *server, user_t *user)
 void list_teams(server_t *server, user_t *user)
 {
     team_t *current = server->teams;
+    char *output = calloc(1000, sizeof(char));
+    int tmp = 0;
 
     while (current != NULL) {
-        dprintf(user->socket, "Team name: %s\n", current->name);
-        dprintf(user->socket, "Team description: %s\n", current->description);
-        dprintf(user->socket, "Team uuid: %s\n", current->uuid);
+        strcat(output, current->name);
+        strcat(output, ":");
+        strcat(output, current->description);
+        tmp = strlen(output);
+        output[tmp] = '\0';
+        strcat(output, ":");
+        strcat(output, current->uuid);
+        if (current->next != NULL)
+            strcat(output, "|");
         current = current->next;
     }
+    dprintf(user->socket, "%s\n", output);
+    free(output);
 }
 
 int handle_list(server_t *server, user_t *user, char **args)

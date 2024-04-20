@@ -9,6 +9,10 @@ all:
 	make -C server
 	mv server/myteams_server .
 
+server:
+	make -C server
+	mv server/myteams_server .
+
 clean:
 	make clean -C server
 
