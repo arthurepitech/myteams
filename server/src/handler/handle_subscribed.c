@@ -35,7 +35,7 @@ char *get_info_of_subscribed_teams(team_t *team, user_t *user)
             output = my_output_update(output, ":");
             output = my_output_update(output, team->description);
             output = my_output_update(output, ";");
-            dprintf(user->socket, "%s", output);
+            dprintf(user->socket, "%s\n", output);
             return output;
         }
         current = current->next;
@@ -83,7 +83,7 @@ int specific_team(server_t *server, user_t *user, char **args)
         dprintf(user->socket, "error_unknown_team\n");
         return -1;
     } else {
-        dprintf(user->socket, "%s",
+        dprintf(user->socket, "%s\n",
             get_info_of_subscribed_client(current->members));
         return 0;
     }

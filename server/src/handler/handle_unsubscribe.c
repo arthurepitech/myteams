@@ -9,13 +9,12 @@
 
 int handle_unsubscribe(server_t *server, user_t *user, char **args)
 {
-    team_t *team;
+    team_t *team = find_team_by_uuid(server, args[1]);
 
-    team = find_team_by_uuid(server, args[1]);
     if (team) {
         unsubscribe_user_from_team(server, user, team->uuid);
     } else {
-        write(user->socket, "Invalid UUID\n", 13);
+        dprintf(user->socket, "error_unknown_team\n");
         return -1;
     }
     return 0;

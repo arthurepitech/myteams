@@ -11,10 +11,9 @@ int handle_users(server_t *server, user_t *user, char **args)
 {
     user_t *current = server->users;
 
-    dprintf(user->socket, "Users:\n");
     while (current != NULL) {
-        dprintf(user->socket, "\tuuid: %s, name: %s, status: %d\n"
-            , current->uuid, current->name, current->is_logged_in);
+        dprintf(user->socket, "%s:%s:%d\n", current->uuid, current->name
+            , current->is_logged_in);
         client_print_users(current->uuid, current->name
             , current->is_logged_in);
         current = current->next;

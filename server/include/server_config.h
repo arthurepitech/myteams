@@ -48,6 +48,7 @@ typedef struct s_message {
     const char *uuid;
     const char *user_uuid;
     const char *body;
+    time_t timestamp;
     struct s_message *next;
 } message_t;
 
@@ -56,6 +57,7 @@ typedef struct s_thread {
     const char *title;
     const char *body;
     char *user_uuid;
+    time_t timestamp;
     message_t *replies;
     struct s_thread *next;
 } thread_t;

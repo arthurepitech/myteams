@@ -60,6 +60,7 @@ int unsubscribe_user_from_team(server_t *server, user_t *user
             team->members = team->members->next;
             user->context_level = NO_CONTEXT;
             server_event_user_unsubscribed(team->uuid, user->uuid);
+            dprintf(user->socket, "%s:%s\n", user->uuid, team->uuid);
             return 0;
         }
         team->members = team->members->next;

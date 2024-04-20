@@ -12,17 +12,19 @@ message_t *send_private_message(user_t *sender, user_t *receiver
 {
     message_t *new_message = malloc(sizeof(message_t));
 
-    if (!sender || !receiver || !body)
+    if (!sender || !new_message || !body)
         return NULL;
-    if (!new_message) {
-        perror("Allocation error for new message");
+    if (!receiver) {
+        printf("error_unknown_user\n");
         return NULL;
     }
     new_message->uuid = generate_uuid_string();
     new_message->user_uuid = sender->uuid;
     new_message->body = strdup(body);
     new_message->next = receiver->private_message;
+    new_message->timestamp = time(NULL);
     receiver->private_message = new_message;
     server_event_private_message_sended(sender->uuid, receiver->uuid, body);
+    dprintf(receiver->socket, "%s:%s\n", receiver->uuid, body);
     return new_message;
 }

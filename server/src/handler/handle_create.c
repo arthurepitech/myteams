@@ -16,6 +16,7 @@ void create_reply(server_t *server, user_t *user, char **args)
     new_reply->user_uuid = user->uuid;
     new_reply->body = strdup(args[1]);
     // rajouter args[2] si non null
+    new_reply->timestamp = time(NULL);
     new_reply->next = NULL;
     if (current_reply == NULL) {
         CUR_TH->replies = new_reply;
@@ -26,8 +27,8 @@ void create_reply(server_t *server, user_t *user, char **args)
     }
     (server, user);
     server_event_reply_created(CUR_TH->uuid, user->uuid, new_reply->body);
-    dprintf(user->socket, "%s:%s:%s", CUR_TH->uuid, user->uuid
-        , new_reply->body);
+    dprintf(user->socket, "%s:%s:%s:%s\n", CUR_TE->uuid, CUR_TH->uuid,
+        user->uuid, new_reply->body);
 }
 
 void create_thread(server_t *server, user_t *user, char **args)
@@ -39,6 +40,7 @@ void create_thread(server_t *server, user_t *user, char **args)
     new_thread->title = strdup(args[1]);
     new_thread->body = strdup(args[2]);
     new_thread->replies = NULL;
+    new_thread->timestamp = time(NULL);
     new_thread->next = NULL;
     if (current_thread == NULL) {
         CUR_TH = new_thread;
@@ -50,8 +52,8 @@ void create_thread(server_t *server, user_t *user, char **args)
     update_use_team(server, user);
     server_event_thread_created(CUR_CH->uuid,
         new_thread->uuid, user->uuid, new_thread->title, new_thread->body);
-    dprintf(user->socket, "%s:%s:%s:%s:%s", CUR_CH->uuid,
-        new_thread->uuid, user->uuid, new_thread->title, new_thread->body);
+    dprintf(user->socket, "%s:%s:%s:%s:%s", new_thread->uuid, user->uuid,
+        new_thread->timestamp, new_thread->title, new_thread->body);
 }
 
 void create_channel(server_t *server, user_t *user, char **args)
@@ -98,7 +100,8 @@ void create_team(server_t *server, user_t *user, char **args)
         current_team->next = new_team;
     }
     server_event_team_created(new_team->uuid, args[1], user->uuid);
-    dprintf(user->socket, "%s:%s:%s", new_team->uuid, new_team->name, new_team->description);
+    dprintf(user->socket, "%s:%s:%s", new_team->uuid, new_team->name
+        , new_team->description);
 }
 
 int handle_create(server_t *server, user_t *user, char **args)
