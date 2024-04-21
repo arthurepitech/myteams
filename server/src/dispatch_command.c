@@ -62,7 +62,7 @@ int dispatch_command(server_t *server, user_t *user, char *input)
     char **args;
     int result = -1;
 
-    to_parse = strtok(input, "\n");
+    to_parse = strtok(input, "\0");
     args = split_input(to_parse);
     if (args && args[0])
         result = process_command(server, user, args);

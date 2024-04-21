@@ -15,19 +15,43 @@ void send_error_unknown_team(int socket, const char *team_uuid)
     send_formatted_output(socket, message);
 }
 
+int is_user_in_team(team_t *team, user_t *user)
+{
+    for (user_t *member = team->members; member != NULL; member = member->next) {
+        if (strcmp(member->uuid, user->uuid) == 0) {
+            return 1;  // User found in team
+        }
+    }
+    return 0;  // User not found
+}
+
+
+void append_team_info(team_t *team, char *output, size_t max_size)
+{
+    char buffer[256];
+    snprintf(buffer, sizeof(buffer), "%s;%s;%s\n", team->uuid, team->name, team->description);
+    if (strlen(output) + strlen(buffer) < max_size) {
+        strncat(output, buffer, strlen(buffer));
+    } else {
+        // Here you could handle the case where there is not enough space.
+        // For instance, logging an error, sending current output, or dynamically resizing the buffer.
+    }
+}
+
 void list_all_teams(server_t *server, user_t *user)
 {
-    team_t *current = server->teams;
-    char output[1024] = {0};
-    char buffer[256];
+    char output[1024] = "";
 
-    while (current != NULL) {
-        snprintf(buffer, sizeof(buffer), "%s;%s;%s\n", current->uuid
-            , current->name, current->description);
-        strncat(output, buffer, sizeof(output) - strlen(output) - 1);
-        current = current->next;
+    if (server->teams == NULL)
+        return;
+    for (team_t *current = server->teams; current != NULL; current = current->next) {
+        if (is_user_in_team(current, user)) {
+            append_team_info(current, output, sizeof(output));
+        }
     }
-    send_formatted_output(user->socket, output);
+    if (strlen(output) > 0) {
+        send_formatted_output(user->socket, output);
+    }
 }
 
 void list_subscribed_users_of_team(server_t *server, user_t *user
@@ -44,8 +68,13 @@ void list_subscribed_users_of_team(server_t *server, user_t *user
     }
     current = team->members;
     while (current != NULL) {
-        snprintf(buffer, sizeof(buffer), "%s;%s;%d\n", current->uuid
-            , current->name, current->is_logged_in);
+        if (current->is_logged_in == true) {
+            snprintf(buffer, sizeof(buffer), "%s;%s;1\n", current->uuid
+                , current->name);
+        } else {
+            snprintf(buffer, sizeof(buffer), "%s;%s;0\n", current->uuid
+                , current->name);
+        }
         strncat(output, buffer, sizeof(output) - strlen(output) - 1);
         current = current->next;
     }

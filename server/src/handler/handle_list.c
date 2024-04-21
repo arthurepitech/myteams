@@ -32,10 +32,11 @@ void list_threads(user_t *user)
 
     while (current) {
         char thread_info[256];
-        sprintf(thread_info, "%s;%s;%s;%s\n",
+        sprintf(thread_info, "%s;%s;%s;%s;%s\n",
                 current->uuid,
                 current->user_uuid,
                 convert_time_to_string(current->timestamp),
+                current->title,
                 current->body);
         strcat(output, thread_info);
         current = current->next;

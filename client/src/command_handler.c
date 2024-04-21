@@ -26,8 +26,8 @@ command_handler_t command_table[] = {
     {"/user", handle_user},
     {"/send", handle_send},
     {"/messages", handle_messages},
-    {"/subscribe", handle_subscribe},
     {"/subscribed", handle_subscribed},
+    {"/subscribe", handle_subscribe},
     {"/unsubscribe", handle_unsubscribe},
     {"/use", handle_use},
     {NULL, NULL}  // Sentinel to mark the end of the array
@@ -39,24 +39,19 @@ void clear_socket(int sockfd)
         recv(sockfd, NULL, 0, 0);
 }
 
-
 void command_handler(client_t *client)
 {
-    client->buffer = strtok(client->buffer, "\n");
+    char *command = strdup(client->buffer);
+    command = strtok(command, " \n");
+
     for (int i = 0; command_table[i].command != NULL; i++) {
-        if (strncmp(client->buffer, command_table[i].command
-            , strlen(command_table[i].command)) == 0
+        if (strcmp(command, command_table[i].command) == 0
             && client->is_logged == false && i > 2) {
-            client->buffer = clear_buffer(client->buffer);
-            // clear_socket(client->sockfd);
-            client_error_unauthorized();
+            send_formatted_output(client->sockfd, "error_unauthorized\n");
             return;
         }
-        if (strncmp(client->buffer, command_table[i].command
-            , strlen(command_table[i].command)) == 0) {
+        if (strcmp(command, command_table[i].command) == 0) {
             command_table[i].handler(client);
-            client->buffer = clear_buffer(client->buffer);
-            // clear_socket(client->sockfd);
             return;
         }
     }
