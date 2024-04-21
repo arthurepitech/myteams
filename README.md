@@ -1,16 +1,16 @@
-# MyTeams Server
+# MyTeams Server 🌐
 
 Welcome to the MyTeams Server repository!
 
-## Features
+## Features 🚀
 
-- **Real-time Communication**: Instantaneous message exchange to ensure effective team collaboration.
-- **User Management**: Handles user accounts including registration, login, and profile management.
-- **Data Persistence**: Stores and retrieves data such as messages, user activities, and configurations.
-- **Event Notification**: Notifies users of relevant events like new messages or updates in real-time.
-- **Security**: Implements standard security measures to protect data and privacy.
+- **Real-time Communication** 💬: Instantaneous message exchange to ensure effective team collaboration.
+- **User Management** 👤: Handles user accounts including registration, login, and profile management.
+- **Data Persistence** 📦: Stores and retrieves data such as messages, user activities, and configurations.
+- **Event Notification** 🛎️: Notifies users of relevant events like new messages or updates in real-time.
+- **Security** 🔒: Implements standard security measures to protect data and privacy.
 
-## Getting Started
+## Getting Started 🌟
 
 These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.
 
@@ -23,50 +23,51 @@ These instructions will get you a copy of the project up and running on your loc
 ### Installing
 
 1. **Clone the repository**
-    
+
     ```
     git clone <repo url>
     cd myteams
     ```
-    
+
 2. **Build the project**
-    
+
     ```
     make
     ```
-    
 
-## Running the Server
+## Running the Server 🖥️
 
 To start the server, specify the port number where the server will listen for incoming connections. Use `LD_LIBRARY_PATH` to ensure the server correctly loads `libmyteams.so`.
 
 ```bash
 LD_LIBRARY_PATH=./libs/myteams/ ./myteams_server [port]
+
 ```
 
 Replace `[port]` with the actual port number you wish to use, for example:
 
 ```bash
 LD_LIBRARY_PATH=./libs/myteams/ ./myteams_server 8080
+
 ```
 
-### 
-
-## Running the Client
+## Running the Client 🖥️
 
 To start the client, you also need to specify the server IP and port.
 
 ```bash
 ./myteams_cli [server_ip] [port]
+
 ```
 
 For example:
 
 ```bash
 ./myteams_cli 127.0.0.1 8080
+
 ```
 
-### Client Commands
+### Client Commands 📝
 
 - `/help`: Show help.
 - `/login [user_name]`: Set the `user_name` used by the client.
@@ -80,9 +81,9 @@ For example:
 - `/unsubscribe [team_uuid]`: Unsubscribe from a team.
 - `/use ?[team_uuid] ?[channel_uuid] ?[thread_uuid]`: Sets the command context to a team/channel/thread.
 - `/create`: Based on the context, create the sub-resource.
-    - **In a team context**: Create a channel.
-    - **In a channel context**: Create a thread.
-    - **In a thread context**: Create a message.
+    - **In a team context**: Create a channel. 🏢
+    - **In a channel context**: Create a thread. 🧵
+    - **In a thread context**: Create a message. 💌
 - `/list`: Based on the context, list all the sub-resources.
     - **In a team context**: List all channels.
     - **In a channel context**: List all threads.
