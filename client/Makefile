@@ -36,14 +36,12 @@ SRCS 	= 	src/main.c						\
 
 OBJS    =   $(SRCS:.c=.o)
 
-CFLAGS  =   -I./include -W -Wall -Wextra -I../libs/myteams -luuid
-LDFLAGS =   -L../libs/myteams -lmyteams -Wl,-rpath,./libs/myteams
-
 all:    $(NAME)
 
 $(NAME):	$(OBJS)
-	$(CC) -o $(NAME) $(OBJS) $(LDFLAGS) $(CFLAGS)
-
+	$(CC) -o $(NAME) $(OBJS)                                    \
+        -L../libs/myteams -lmyteams -Wl,-rpath,./libs/myteams   \
+        -I./include -W -Wall -Wextra -I../libs/myteams -luuid
 clean:
 	$(RM) $(OBJS)
 

@@ -5,9 +5,6 @@
 ## Makefile
 ##
 
-CC = gcc
-LIBS = -Llibs/myteams -lmyteams
-
 all: server client
 
 server:
