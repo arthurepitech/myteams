@@ -64,7 +64,6 @@ int handle_info(server_t *server, user_t *user, char **args)
     }
     if (user->context_level == TEAM_CONTEXT) {
         info_team(server, user);
-        info_channel(server, user);
         return 1;
     }
     if (user->context_level == CHANNEL_CONTEXT) {

@@ -21,6 +21,6 @@ void handle_create(client_t *client)
         client_event_thread_created(response[0], response[1]
         , convert_string_to_time(response[2]), response[3], response[4]);
     if (client->context_level == THREAD_CONTEXT)
-        client_event_thread_reply_received(response[0], response[1], response[2],
-            response[3]);
+        client_event_thread_reply_received(response[0]
+        , response[1], response[2], response[3]);
 }

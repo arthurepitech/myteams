@@ -7,14 +7,6 @@
 
 #include "../include/client_info.h"
 
-char *clear_buffer(char *buffer)
-{
-    for (long unsigned i = 0; i < strlen(buffer); i++) {
-        buffer[i] = '\0';
-    }
-    return buffer;
-}
-
 command_handler_t command_table[] = {
     {"/login", handle_login},
     {"/logout", handle_logout},
@@ -30,8 +22,16 @@ command_handler_t command_table[] = {
     {"/subscribe", handle_subscribe},
     {"/unsubscribe", handle_unsubscribe},
     {"/use", handle_use},
-    {NULL, NULL}  // Sentinel to mark the end of the array
+    {NULL, NULL}
 };
+
+char *clear_buffer(char *buffer)
+{
+    for (long unsigned i = 0; i < strlen(buffer); i++) {
+        buffer[i] = '\0';
+    }
+    return buffer;
+}
 
 void clear_socket(int sockfd)
 {
@@ -42,8 +42,8 @@ void clear_socket(int sockfd)
 void command_handler(client_t *client)
 {
     char *command = strdup(client->buffer);
-    command = strtok(command, " \n");
 
+    command = strtok(command, " \n");
     for (int i = 0; command_table[i].command != NULL; i++) {
         if (strcmp(command, command_table[i].command) == 0
             && client->is_logged == false && i > 2) {
