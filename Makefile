@@ -5,7 +5,9 @@
 ## Makefile
 ##
 
-all: server client
+all:
+	make -C server
+	make -C client
 
 server:
 	make -C server

@@ -36,7 +36,7 @@ char **get_tab(char *str)
 
     if (str == NULL)
         return NULL;
-    for (; token = strtok(str, ";\n"); t++) {
+    for (; (token = strtok(str, ";\n")); t++) {
         tab[t] = malloc(strlen(token) + 1);
         strcpy(tab[t], token);
         str = NULL;
