@@ -81,9 +81,9 @@ For example:
 - `/unsubscribe [team_uuid]`: Unsubscribe from a team.
 - `/use ?[team_uuid] ?[channel_uuid] ?[thread_uuid]`: Sets the command context to a team/channel/thread.
 - `/create`: Based on the context, create the sub-resource.
-    - **In a team context**: Create a channel. 🏢
-    - **In a channel context**: Create a thread. 🧵
-    - **In a thread context**: Create a message. 💌
+    - **In a team context**: Create a channel.
+    - **In a channel context**: Create a thread.
+    - **In a thread context**: Create a message.
 - `/list`: Based on the context, list all the sub-resources.
     - **In a team context**: List all channels.
     - **In a channel context**: List all threads.
