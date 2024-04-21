@@ -195,3 +195,7 @@ int save_server_state(const server_t *server);
 int load_server_state(server_t *server);
 
 char *convert_time_to_string(time_t time);
+
+int check_existing_team(server_t *server, const char *team_name);
+int check_existing_channel(team_t *team, const char *channel_name);
+int check_existing_thread(channel_t *channel, const char *thread_title);

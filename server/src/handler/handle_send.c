@@ -14,7 +14,7 @@ int handle_send(server_t *server, user_t *user, char **args)
     char buffer[1024];
 
     if (!user_to_send || !message) {
-        snprintf(buffer, sizeof(buffer), "error_unknown_user\n");
+        snprintf(buffer, sizeof(buffer), "error_unknown_user;%s\n", args[1]);
         send_formatted_output(user->socket, buffer);
         return -1;
     }

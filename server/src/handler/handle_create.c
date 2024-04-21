@@ -30,6 +30,10 @@ void create_thread(server_t *server, user_t *user, char **args)
     thread_t *new_thread = malloc(sizeof(thread_t));
     char output[512];
 
+    if (check_existing_thread(CUR_CH, args[1]) == 1) {
+        send_formatted_output(user->socket, "error_already_exist\n");
+        return;
+    }
     new_thread->uuid = generate_uuid_string();
     new_thread->title = strdup(args[1]);
     new_thread->body = strdup(args[2]);
@@ -51,6 +55,10 @@ void create_channel(server_t *server, user_t *user, char **args)
     channel_t *new_channel = malloc(sizeof(channel_t));
     char output[256];
 
+    if (check_existing_channel(CUR_TE, args[1]) == 1) {
+        send_formatted_output(user->socket, "error_already_exist\n");
+        return;
+    }
     new_channel->uuid = generate_uuid_string();
     new_channel->name = strdup(args[1]);
     new_channel->description = strdup(args[2]);
@@ -70,6 +78,10 @@ void create_team(server_t *server, user_t *user, char **args)
     team_t *new_team = malloc(sizeof(team_t));
     char output[256];
 
+    if (check_existing_team(server, args[1]) == 1) {
+        send_formatted_output(user->socket, "error_already_exist\n");
+        return;
+    }
     new_team->uuid = generate_uuid_string();
     new_team->name = strdup(args[1]);
     new_team->description = strdup(args[2]);

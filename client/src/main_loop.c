@@ -14,6 +14,16 @@ void end_client(client_t *client)
     exit(0);
 }
 
+int check_input(client_t *client, fd_set current_fds)
+{
+    if (FD_ISSET(STDIN_FILENO, &current_fds)) {
+        if (getline(&client->buffer, &client->buffer_size, stdin) == -1)
+            return 0;
+        command_handler(client);
+    }
+    return 1;
+}
+
 void main_loop(client_t *client)
 {
     int max_fd = client->sockfd + 1;
@@ -29,11 +39,8 @@ void main_loop(client_t *client)
             perror("Select error");
             break;
         }
-        if (FD_ISSET(STDIN_FILENO, &current_fds)) {
-            if (getline(&client->buffer, &client->buffer_size, stdin) == -1)
-                break;
-            command_handler(client);
-        }
+        if (check_input(client, current_fds) == 0)
+            break;
     }
     end_client(client);
 }

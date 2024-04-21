@@ -7,6 +7,27 @@
 
 #include "../include/client_info.h"
 
+char **check_error(char **response)
+{
+    if (strcmp(response[0], "error_unauthorized\n") == 0) {
+        client_error_unauthorized();
+        return NULL;
+    }
+    if (strcmp(response[0], "error_unknown_team\n") == 0) {
+        client_error_unknown_user(response[1]);
+        return NULL;
+    }
+    if (strcmp(response[0], "error_unknown_team\n") == 0) {
+        client_error_unknown_team(response[1]);
+        return NULL;
+    }
+    if (strcmp(response[0], "error_already_exist\n") == 0) {
+        client_error_already_exist();
+        return NULL;
+    }
+    return response;
+}
+
 char **get_tab(char *str)
 {
     char **tab = malloc(sizeof(char *) * 100);
@@ -15,10 +36,9 @@ char **get_tab(char *str)
 
     if (str == NULL)
         return NULL;
-    while ((token = strtok(str, ";\n")) != NULL) {
+    for (; token = strtok(str, ";\n"); t++) {
         tab[t] = malloc(strlen(token) + 1);
         strcpy(tab[t], token);
-        t++;
         str = NULL;
     }
     if (t < 100)
@@ -58,5 +78,6 @@ char **receive_from_server(int sockfd)
     } else {
         response = get_tab(buffer);
     }
+    response = check_error(response);
     return response;
 }

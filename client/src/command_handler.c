@@ -47,7 +47,7 @@ void command_handler(client_t *client)
     for (int i = 0; command_table[i].command != NULL; i++) {
         if (strcmp(command, command_table[i].command) == 0
             && client->is_logged == false && i > 2) {
-            send_formatted_output(client->sockfd, "error_unauthorized\n");
+            client_error_unauthorized();
             return;
         }
         if (strcmp(command, command_table[i].command) == 0) {
