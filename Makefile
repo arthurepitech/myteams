@@ -9,14 +9,9 @@ all: server client
 
 server:
 	make -C server
-	mv server/myteams_server .
 
 client:
 	make -C client
-	mv client/myteams_cli .
-
-lib:
-	make -C libs/myteams
 
 clean:
 	make clean -C server
@@ -28,4 +23,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all server client lib clean fclean re
+.PHONY: all server client clean fclean re

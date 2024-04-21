@@ -5,49 +5,27 @@
 ## Makefile
 ##
 
-NAME    =   myteams_cli
+SRC 	=	$(shell find ./ -name '*.c')
 
-CC      =   gcc
-RM      =   rm -f
+FLAGS  	=	-Wall -Wextra -I ../include/ -I ../libs/myteams/ \
+      -luuid -L ../libs/myteams/ -lmyteams
 
-SRCS 	= 	src/main.c						\
-			src/initialize_client.c			\
-			src/setup_connection.c			\
-			src/main_loop.c					\
-			src/command_handler.c			\
-			src/cleanup_client.c			\
-			src/receive_from_server.c		\
-			src/convert_string_to_time.c	\
-			src/send_formatted_output.c		\
-			src/handler/handle_login.c		\
-			src/handler/handle_logout.c		\
-			src/handler/handle_users.c		\
-			src/handler/handle_user.c		\
-			src/handler/handle_send.c		\
-			src/handler/handle_messages.c	\
-			src/handler/handle_subscribe.c	\
-			src/handler/handle_subscribed.c	\
-			src/handler/handle_unsubscribe.c\
-			src/handler/handle_use.c		\
-			src/handler/handle_create.c		\
-			src/handler/handle_list.c		\
-			src/handler/handle_info.c		\
-			src/handler/handle_help.c		\
+NAME 	= 	../myteams_cli
 
-OBJS    =   $(SRCS:.c=.o)
+OBJ 	= $(SRC:.c=.o)
 
-all:    $(NAME)
+all:	 $(OBJ)
+	gcc -o $(NAME) $(OBJ) $(FLAGS)
 
-$(NAME):	$(OBJS)
-	$(CC) -o $(NAME) $(OBJS)                                    \
-        -L../libs/myteams -lmyteams -Wl,-rpath,./libs/myteams   \
-        -I./include -W -Wall -Wextra -I../libs/myteams -luuid
+%.o: %.c
+	gcc $(FLAGS) -c $< -o $@
+
 clean:
-	$(RM) $(OBJS)
+	@rm -rf $(OBJ)
 
-fclean:	clean
-	$(RM) $(NAME)
+fclean: clean
+	@rm -rf $(NAME)
 
-re:	fclean all
+re:	fclean	all
 
-.PHONY: all clean fclean re
+.PHONY: all clean clean_v fclean re valgrind
