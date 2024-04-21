@@ -7,7 +7,19 @@
 
 #include "../include/server_config.h"
 
-#include "../include/server_config.h"
+void close_logout_users(server_t *server)
+{
+    user_t *current_user = server->users;
+    user_t *next_user;
+
+    while (current_user != NULL) {
+        next_user = current_user->next;
+        if (current_user->is_connected == false) {
+            close(current_user->socket);
+        }
+        current_user = next_user;
+    }
+}
 
 static void check_adding_client(user_t *user, fd_set *readfds, int *max_fd)
 {
@@ -50,5 +62,6 @@ int my_server_loop(server_t *server)
             handle_client_activity(server, current_user);
         current_user = current_user->next;
     }
+
     return 0;
 }

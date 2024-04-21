@@ -35,7 +35,7 @@ void free_args(char **args)
 int handle_authorization_and_execute(server_t *server
     , user_t *user, char **args, int cmd_index)
 {
-    if (!user->is_logged_in && cmd_index > 1) {
+    if (!user->is_logged_in && cmd_index > 2) {
         send_formatted_output(user->socket, "error_unauthorized\n");
         return -1;
     }

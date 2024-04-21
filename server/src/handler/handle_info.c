@@ -43,12 +43,13 @@ void list_connected_users(server_t *server, user_t *user)
 {
     user_t *current = server->users;
     char output[2048] = {0};
+    char user_info[256];
 
     while (current) {
-        char user_info[256];
         sprintf(user_info, "%s;%s;%d\n", current->uuid
             , current->name, current->is_logged_in);
         strcat(output, user_info);
+        user_info[0] = '\0';
         current = current->next;
     }
     send_formatted_output(user->socket, output);
