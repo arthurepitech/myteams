@@ -16,7 +16,6 @@ SRCS 	= 	src/main.c						\
 			src/main_loop.c					\
 			src/command_handler.c			\
 			src/cleanup_client.c			\
-			src/send_to_server.c			\
 			src/receive_from_server.c		\
 			src/convert_string_to_time.c	\
 			src/send_formatted_output.c		\

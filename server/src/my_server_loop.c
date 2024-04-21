@@ -62,6 +62,5 @@ int my_server_loop(server_t *server)
             handle_client_activity(server, current_user);
         current_user = current_user->next;
     }
-
     return 0;
 }

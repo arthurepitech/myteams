@@ -9,10 +9,10 @@
 
 int handle_logout(server_t *server, user_t *user, char **args)
 {
-    (void)args;
-    (void)server;
     char message[256];
 
+    (void)args;
+    (void)server;
     server_event_user_logged_out(user->uuid);
     snprintf(message, sizeof(message), "%s;%s\n", user->uuid, user->name);
     send_formatted_output(user->socket, message);

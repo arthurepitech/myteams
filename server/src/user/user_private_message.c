@@ -13,9 +13,8 @@ message_t *send_private_message(user_t *sender, user_t *receiver
     message_t *new_message;
     char message[1024];
 
-    if (!sender || !body) {
+    if (!sender || !body)
         return NULL;
-    }
     if (!receiver) {
         printf("error_unknown_user\n");
         return NULL;

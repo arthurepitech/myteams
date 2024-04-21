@@ -30,10 +30,8 @@ void create_thread(server_t *server, user_t *user, char **args)
     thread_t *new_thread = malloc(sizeof(thread_t));
     char output[512];
 
-    if (check_existing_thread(CUR_CH, args[1]) == 1) {
-        send_formatted_output(user->socket, "error_already_exist\n");
-        return;
-    }
+    if (check_existing_thread(CUR_CH, args[1]) == 1)
+        return send_formatted_output(user->socket, "error_already_exist\n");
     new_thread->uuid = generate_uuid_string();
     new_thread->title = strdup(args[1]);
     new_thread->body = strdup(args[2]);

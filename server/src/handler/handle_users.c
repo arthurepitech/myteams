@@ -11,11 +11,11 @@
 
 int handle_users(server_t *server, user_t *user, char **args)
 {
-    (void)args;
     user_t *current = server->users;
     char buffer[1024];
     char userInfo[256];
 
+    (void)args;
     buffer[0] = '\0';
     while (current != NULL) {
         if (current->is_logged_in == 1) {

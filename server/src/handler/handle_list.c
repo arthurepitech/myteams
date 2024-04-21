@@ -11,9 +11,11 @@ void list_replies(user_t *user)
 {
     thread_t *current = user->current_team->channels->threads;
     char output[1024] = {0};
+    char reply_info[256];
 
+    output[0] = '\0';
     while (current) {
-        char reply_info[256];
+        reply_info[0] = '\0';
         sprintf(reply_info, "%s;%s;%s;%s\n",
                 current->uuid,
                 current->user_uuid,
@@ -29,9 +31,11 @@ void list_threads(user_t *user)
 {
     thread_t *current = user->current_team->channels->threads;
     char output[1024] = {0};
+    char thread_info[256];
 
+    output[0] = '\0';
     while (current) {
-        char thread_info[256];
+        thread_info[0] = '\0';
         sprintf(thread_info, "%s;%s;%s;%s;%s\n",
                 current->uuid,
                 current->user_uuid,
@@ -44,13 +48,15 @@ void list_threads(user_t *user)
     send_formatted_output(user->socket, output);
 }
 
-void list_channels(user_t *user) 
+void list_channels(user_t *user)
 {
     channel_t *current = user->current_team->channels;
     char output[1024] = {0};
+    char channel_info[256];
 
+    output[0] = '\0';
     while (current) {
-        char channel_info[256];
+        channel_info[0] = '\0';
         sprintf(channel_info, "%s;%s;%s\n",
                 current->uuid,
                 current->name,
@@ -65,9 +71,11 @@ void list_teams(server_t *server, user_t *user)
 {
     team_t *current = server->teams;
     char output[1024] = {0};
+    char team_info[256];
 
+    output[0] = '\0';
     while (current) {
-        char team_info[256];
+        team_info[0] = '\0';
         sprintf(team_info, "%s;%s;%s\n",
                 current->name,
                 current->description,

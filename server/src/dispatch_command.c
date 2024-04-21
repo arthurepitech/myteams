@@ -48,7 +48,7 @@ int process_command(server_t *server, user_t *user, char **args)
 
     for (int i = 0; command_table[i].command != NULL; i++) {
         if (strncmp(args[0], command_table[i].command,
-            strlen( command_table[i].command)) == 0) {
+            strlen(command_table[i].command)) == 0) {
             result = handle_authorization_and_execute(server, user, args, i);
             break;
         }

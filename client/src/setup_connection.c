@@ -10,6 +10,7 @@
 int setup_connection(void)
 {
     int sockfd = socket(AF_INET, SOCK_STREAM, 0);
+
     if (sockfd < 0) {
         perror("Cannot create socket");
         return -1;
