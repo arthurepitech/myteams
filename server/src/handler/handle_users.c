@@ -19,10 +19,10 @@ int handle_users(server_t *server, user_t *user, char **args)
     buffer[0] = '\0';
     while (current != NULL) {
         if (current->is_logged_in == 1) {
-            snprintf(userInfo, sizeof(userInfo), "%s;%s;1\n"
+            snprintf(userInfo, sizeof(userInfo), "%s;%s;1"
                 , current->uuid, current->name);
         } else {
-            snprintf(userInfo, sizeof(userInfo), "%s;%s;0\n"
+            snprintf(userInfo, sizeof(userInfo), "%s;%s;0"
                 , current->uuid, current->name);
         }
         strncat(buffer, userInfo, sizeof(buffer) - strlen(buffer) - 1);

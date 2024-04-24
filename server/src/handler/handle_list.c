@@ -16,7 +16,7 @@ void list_replies(user_t *user)
     output[0] = '\0';
     while (current) {
         reply_info[0] = '\0';
-        sprintf(reply_info, "%s;%s;%s;%s\n",
+        sprintf(reply_info, "%s;%s;%s;%s",
                 current->uuid,
                 current->user_uuid,
                 convert_time_to_string(current->timestamp),
@@ -36,7 +36,7 @@ void list_threads(user_t *user)
     output[0] = '\0';
     while (current) {
         thread_info[0] = '\0';
-        sprintf(thread_info, "%s;%s;%s;%s;%s\n",
+        sprintf(thread_info, "%s;%s;%s;%s;%s",
                 current->uuid,
                 current->user_uuid,
                 convert_time_to_string(current->timestamp),
@@ -57,7 +57,7 @@ void list_channels(user_t *user)
     output[0] = '\0';
     while (current) {
         channel_info[0] = '\0';
-        sprintf(channel_info, "%s;%s;%s\n",
+        sprintf(channel_info, "%s;%s;%s",
                 current->uuid,
                 current->name,
                 current->description);

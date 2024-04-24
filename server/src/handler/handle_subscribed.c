@@ -22,7 +22,7 @@ void append_team_info(team_t *team, char *output, size_t max_size)
 {
     char buffer[256];
 
-    snprintf(buffer, sizeof(buffer), "%s;%s;%s\n"
+    snprintf(buffer, sizeof(buffer), "%s;%s;%s"
         , team->uuid, team->name, team->description);
     if (strlen(output) + strlen(buffer) < max_size) {
         strncat(output, buffer, strlen(buffer));
@@ -56,10 +56,10 @@ void list_subscribed_users_of_team(server_t *server, user_t *user
 
     while (current != NULL) {
         if (current->is_logged_in == true) {
-            snprintf(buffer, sizeof(buffer), "%s;%s;1\n", current->uuid
+            snprintf(buffer, sizeof(buffer), "%s;%s;1", current->uuid
                 , current->name);
         } else {
-            snprintf(buffer, sizeof(buffer), "%s;%s;0\n", current->uuid
+            snprintf(buffer, sizeof(buffer), "%s;%s;0", current->uuid
                 , current->name);
         }
         strncat(output, buffer, sizeof(output) - strlen(output) - 1);
@@ -78,7 +78,7 @@ int handle_subscribed(server_t *server, user_t *user, char **args)
     } else {
         if (find_team_by_uuid(server, args[1]) == NULL) {
             snprintf(message, sizeof(message)
-                , "error_unknown_team;%s\n", args[1]);
+                , "error_unknown_team;%s", args[1]);
             send_formatted_output(user->socket, message);
             return -1;
         }

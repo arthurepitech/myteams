@@ -7,7 +7,7 @@
 
 SRC     =       $(shell find ./ -name '*.c')
 
-FLAGS    =      -Wall -Wextra -I ../include/ -I ../libs/myteams/ \
+FLAGS   =      -Wall -Wextra -I ../include/ -I ../libs/myteams/ \
                 -luuid -L ../libs/myteams/ -lmyteams
 NAME    =       ../myteams_server
 

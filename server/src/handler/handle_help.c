@@ -11,6 +11,6 @@ int handle_help(server_t *server, user_t *user, char **args)
 {
     (void)server;
     (void)args;
-    send_formatted_output(user->socket, "help\n");
+    send_formatted_output(user->socket, "help");
     return 0;
 }

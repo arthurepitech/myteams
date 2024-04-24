@@ -25,13 +25,6 @@ command_entry_t command_table[] = {
     {NULL, NULL}
 };
 
-void free_args(char **args)
-{
-    for (int i = 0; args[i] != NULL; i++)
-        free(args[i]);
-    free(args);
-}
-
 int handle_authorization_and_execute(server_t *server
     , user_t *user, char **args, int cmd_index)
 {
@@ -62,10 +55,8 @@ int dispatch_command(server_t *server, user_t *user, char *input)
     char **args;
     int result = -1;
 
-    to_parse = strtok(input, "\0");
-    args = split_input(to_parse);
+    args = split_input(input);
     if (args && args[0])
         result = process_command(server, user, args);
-    free_args(args);
     return result;
 }

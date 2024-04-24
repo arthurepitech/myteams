@@ -15,7 +15,7 @@ int short_short_use(user_t *user, char **args)
     while (thread != NULL) {
         if (strncmp(thread->uuid, args[1], strlen(thread->uuid)) == 0) {
             user->context_level = THREAD_CONTEXT;
-            snprintf(buffer, sizeof(buffer), "THREAD_CONTEXT\n");
+            snprintf(buffer, sizeof(buffer), "THREAD_CONTEXT");
             send_formatted_output(user->socket, buffer);
             return 1;
         }
@@ -23,7 +23,7 @@ int short_short_use(user_t *user, char **args)
     }
     user->current_team = NULL;
     user->context_level = NO_CONTEXT;
-    snprintf(buffer, sizeof(buffer), "NO_CONTEXT\n");
+    snprintf(buffer, sizeof(buffer), "NO_CONTEXT");
     send_formatted_output(user->socket, buffer);
     return 0;
 }
@@ -36,7 +36,7 @@ int short_use(user_t *user, char **args)
     while (channel != NULL) {
         if (strncmp(channel->uuid, args[1], strlen(channel->uuid)) == 0) {
             user->context_level = CHANNEL_CONTEXT;
-            snprintf(buffer, sizeof(buffer), "CHANNEL_CONTEXT\n");
+            snprintf(buffer, sizeof(buffer), "CHANNEL_CONTEXT");
             send_formatted_output(user->socket, buffer);
             return 1;
         }
@@ -57,7 +57,7 @@ int handle_use(server_t *server, user_t *user, char **args)
         if (is_user_subscribed_to_team(server, user, args[1])) {
             user->context_level = TEAM_CONTEXT;
             user->current_team = team;
-            snprintf(buffer, sizeof(buffer), "TEAM_CONTEXT\n");
+            snprintf(buffer, sizeof(buffer), "TEAM_CONTEXT");
             send_formatted_output(user->socket, buffer);
             return 1;
         } else {

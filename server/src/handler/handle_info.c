@@ -13,7 +13,7 @@ void info_thread(server_t *server, user_t *user)
         , user->current_team->channels->threads->uuid);
     char output[1024];
 
-    sprintf(output, "%s;%s;%s;%s;%s\n", thread->uuid
+    sprintf(output, "%s;%s;%s;%s;%s", thread->uuid
         , thread->user_uuid, convert_time_to_string(thread->timestamp)
         , thread->title, thread->body);
     send_formatted_output(user->socket, output);
@@ -25,7 +25,7 @@ void info_channel(server_t *server, user_t *user)
         , user->current_team->channels->uuid);
     char output[1024];
 
-    sprintf(output, "%s;%s;%s\n", channel->uuid
+    sprintf(output, "%s;%s;%s", channel->uuid
         , channel->name, channel->description);
     send_formatted_output(user->socket, output);
 }
@@ -35,7 +35,7 @@ void info_team(server_t *server, user_t *user)
     team_t *team = find_team_by_uuid(server, user->current_team->uuid);
     char output[1024];
 
-    sprintf(output, "%s;%s;%s\n", team->uuid, team->name, team->description);
+    sprintf(output, "%s;%s;%s", team->uuid, team->name, team->description);
     send_formatted_output(user->socket, output);
 }
 
@@ -46,7 +46,7 @@ void list_connected_users(server_t *server, user_t *user)
     char user_info[256];
 
     while (current) {
-        sprintf(user_info, "%s;%s;%d\n", current->uuid
+        sprintf(user_info, "%s;%s;%d", current->uuid
             , current->name, current->is_logged_in);
         strcat(output, user_info);
         user_info[0] = '\0';

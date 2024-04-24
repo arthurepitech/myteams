@@ -16,7 +16,7 @@ message_t *send_private_message(user_t *sender, user_t *receiver
     if (!sender || !body)
         return NULL;
     if (!receiver) {
-        printf("error_unknown_user\n");
+        printf("error_unknown_user");
         return NULL;
     }
     new_message = malloc(sizeof(message_t));
@@ -27,7 +27,7 @@ message_t *send_private_message(user_t *sender, user_t *receiver
     new_message->next = receiver->private_message;
     receiver->private_message = new_message;
     server_event_private_message_sended(sender->uuid, receiver->uuid, body);
-    snprintf(message, sizeof(message), "%s;%s\n", receiver->uuid, body);
+    snprintf(message, sizeof(message), "%s;%s", receiver->uuid, body);
     send_formatted_output(receiver->socket, message);
     return new_message;
 }

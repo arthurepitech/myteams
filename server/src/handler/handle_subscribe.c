@@ -13,7 +13,7 @@ int handle_subscribe(server_t *server, user_t *user, char **args)
     char message[256];
 
     if (!team) {
-        snprintf(message, sizeof(message), "error_unknown_team;%s\n", args[1]);
+        snprintf(message, sizeof(message), "error_unknown_team;%s", args[1]);
         send_formatted_output(user->socket, message);
         return -1;
     }

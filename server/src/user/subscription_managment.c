@@ -39,7 +39,7 @@ int subscribe_user_to_team(server_t *server, user_t *user
         last_member->next = user;
     }
     server_event_user_subscribed(team->uuid, user->uuid);
-    snprintf(message, sizeof(message), "%s;%s\n", user->uuid, team->uuid);
+    snprintf(message, sizeof(message), "%s;%s", user->uuid, team->uuid);
     send_formatted_output(user->socket, message);
     return 0;
 }
@@ -68,7 +68,7 @@ int unsubscribe_user_from_team(server_t *server, user_t *user
         if (strcmp(current_member->uuid, user->uuid) == 0) {
             remove_user_from_team(&team->members, current_member, prev_member);
             server_event_user_unsubscribed(team->uuid, user->uuid);
-            snprintf(message, sizeof(message), "%s;%s\n"
+            snprintf(message, sizeof(message), "%s;%s"
                 , user->uuid, team->uuid);
             send_formatted_output(user->socket, message);
             return 0;

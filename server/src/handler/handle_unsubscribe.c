@@ -13,7 +13,7 @@ int handle_unsubscribe(server_t *server, user_t *user, char **args)
     char buffer[1024];
 
     if (!team) {
-        snprintf(buffer, sizeof(buffer), "error_unknown_team;%s\n", args[1]);
+        snprintf(buffer, sizeof(buffer), "error_unknown_team;%s", args[1]);
         send_formatted_output(user->socket, buffer);
         return -1;
     }

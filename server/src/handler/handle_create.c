@@ -42,7 +42,7 @@ void create_thread(server_t *server, user_t *user, char **args)
     update_use_team(server, user);
     server_event_thread_created(CUR_CH->uuid, new_thread->uuid
         , user->uuid, new_thread->title, new_thread->body);
-    sprintf(output, "%s;%s;%s;%s;%s\n", new_thread->uuid, user->uuid
+    sprintf(output, "%s;%s;%s;%s;%s", new_thread->uuid, user->uuid
         , convert_time_to_string(new_thread->timestamp)
         , new_thread->title, new_thread->body);
     send_formatted_output(user->socket, output);
@@ -66,7 +66,7 @@ void create_channel(server_t *server, user_t *user, char **args)
     update_use_team(server, user);
     server_event_channel_created(CUR_TE->uuid
         , new_channel->uuid, new_channel->name);
-    sprintf(output, "%s;%s;%s\n", new_channel->uuid
+    sprintf(output, "%s;%s;%s", new_channel->uuid
         , new_channel->name, new_channel->description);
     send_formatted_output(user->socket, output);
 }
@@ -88,7 +88,7 @@ void create_team(server_t *server, user_t *user, char **args)
     new_team->next = server->teams;
     server->teams = new_team;
     server_event_team_created(new_team->uuid, args[1], user->uuid);
-    sprintf(output, "%s;%s;%s\n", new_team->uuid
+    sprintf(output, "%s;%s;%s", new_team->uuid
         , new_team->name, new_team->description);
     send_formatted_output(user->socket, output);
 }
