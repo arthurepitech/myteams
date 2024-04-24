@@ -51,7 +51,6 @@ int process_command(server_t *server, user_t *user, char **args)
 
 int dispatch_command(server_t *server, user_t *user, char *input)
 {
-    char *to_parse;
     char **args;
     int result = -1;
 

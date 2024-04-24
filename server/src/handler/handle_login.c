@@ -10,6 +10,7 @@
 int handle_login(server_t *server, user_t *user, char **args)
 {
     char message[1024];
+
     (void)server;
     if (args[1] == NULL || user->is_logged_in == true)
         return 0;
