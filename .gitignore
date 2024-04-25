@@ -1,5 +1,11 @@
-
 .DS_Store
 .vscode/settings.json
 bootstrap/
 coding-style-reports.log
+myteams_server
+myteams_cli
+*.o
+*.a
+*.gcda
+*.gcno
+unit_tests
